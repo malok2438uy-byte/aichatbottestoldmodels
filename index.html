@@ -1056,7 +1056,7 @@ a { color: var(--accent-strong); }
   gap: 4px;
 }
 
-/* Прихований вибір файлів лишаємо в потоці як 1×1, щоб клік працював і в iOS Safari. */
+/* Приховані поля вибору фото й документа лишаємо в потоці як 1×1, щоб клік працював і в iOS Safari. */
 .file-input {
   position: absolute;
   top: 0;
@@ -1070,6 +1070,9 @@ a { color: var(--accent-strong); }
   overflow: hidden;
   clip: rect(0 0 0 0);
 }
+
+.composer-inner { position: relative; }
+.attach-wrap { flex: none; }
 
 .attach-btn {
   flex: none;
@@ -1086,9 +1089,58 @@ a { color: var(--accent-strong); }
 .attach-btn .icon { width: 21px; height: 21px; }
 .attach-btn:active:not(:disabled) { background: var(--accent-tint); color: var(--accent-strong); }
 .attach-btn:disabled { opacity: .45; }
+.attach-btn[aria-expanded="true"] { background: var(--accent-tint); color: var(--accent-strong); }
 @media (hover: hover) and (pointer: fine) {
   .attach-btn:hover:not(:disabled) { background: var(--surface-soft); color: var(--accent-strong); }
 }
+
+/* Компактне меню над полем вводу: фото з камери/галереї або документ. */
+.attach-menu {
+  position: absolute;
+  left: 7px;
+  bottom: calc(100% + 10px);
+  z-index: 30;
+  width: 248px;
+  max-width: calc(100vw - 36px);
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  background: var(--surface);
+  border: 1px solid #d4cab8;
+  border-radius: 20px;
+  box-shadow: var(--shadow-float);
+}
+.attach-menu-item {
+  width: 100%;
+  min-height: 56px;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 8px 12px 8px 9px;
+  text-align: left;
+  border-radius: 14px;
+  transition: background-color .15s ease;
+}
+.attach-menu-item:active { background: var(--accent-tint); }
+@media (hover: hover) and (pointer: fine) {
+  .attach-menu-item:hover { background: var(--surface-soft); }
+}
+.attach-menu-icon {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 11px;
+  background: var(--accent-tint);
+  color: var(--accent);
+}
+.attach-menu-icon .icon { width: 19px; height: 19px; }
+.attach-menu-text { min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.attach-menu-title { font-size: 16px; font-weight: 650; line-height: 1.25; color: var(--ink); }
+.attach-menu-sub { font-size: 12.5px; line-height: 1.3; color: var(--ink-soft); }
 
 .attach-tray { margin: 0 0 8px; }
 .attach-list {
@@ -1430,10 +1482,29 @@ a { color: var(--accent-strong); }
           <ul class="attach-list" id="attachList" aria-label="Прикріплені файли"></ul>
         </div>
         <div class="composer-box" id="composerBox">
-          <button type="button" class="attach-btn" id="attachBtn" aria-label="Прикріпити файл" title="Прикріпити файл">
-            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.6 11.2 11.4 20.4a5.4 5.4 0 0 1-7.6-7.6l8.6-8.6a3.6 3.6 0 0 1 5.1 5.1l-8.5 8.5a1.8 1.8 0 0 1-2.6-2.6l7.6-7.6"/></svg>
-          </button>
-          <input type="file" class="file-input" id="fileInput" tabindex="-1" multiple aria-label="Виберіть файли для прикріплення" accept="image/png,image/jpeg,image/webp,application/pdf,text/plain,text/markdown,text/csv,application/json,.txt,.text,.md,.markdown,.csv,.tsv,.json,.jsonl,.ndjson,.xml,.yaml,.yml,.toml,.ini,.cfg,.conf,.log,.js,.mjs,.cjs,.ts,.tsx,.jsx,.css,.scss,.less,.html,.htm,.xhtml,.py,.java,.kt,.kts,.c,.h,.cpp,.hpp,.cs,.go,.rs,.rb,.php,.sh,.bash,.zsh,.bat,.ps1,.sql,.vue,.svelte,.swift,.dart,.lua,.r,.tex,.env,.gitignore,Dockerfile,Makefile">
+          <div class="attach-wrap" id="attachWrap">
+            <button type="button" class="attach-btn" id="attachBtn" aria-label="Прикріпити файл або фото" title="Прикріпити файл або фото" aria-haspopup="menu" aria-expanded="false" aria-controls="attachMenu">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.6 11.2 11.4 20.4a5.4 5.4 0 0 1-7.6-7.6l8.6-8.6a3.6 3.6 0 0 1 5.1 5.1l-8.5 8.5a1.8 1.8 0 0 1-2.6-2.6l7.6-7.6"/></svg>
+            </button>
+            <div class="attach-menu" id="attachMenu" role="menu" aria-label="Що прикріпити" hidden>
+              <button type="button" class="attach-menu-item" id="attachPhotoBtn" role="menuitem">
+                <span class="attach-menu-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="3.5" y="4.5" width="17" height="15" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="m20.5 15.5-4.2-4.2L6 19.5"/></svg></span>
+                <span class="attach-menu-text">
+                  <span class="attach-menu-title">Фото або камера</span>
+                  <span class="attach-menu-sub">Знімок чи галерея</span>
+                </span>
+              </button>
+              <button type="button" class="attach-menu-item" id="attachDocBtn" role="menuitem">
+                <span class="attach-menu-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5"/></svg></span>
+                <span class="attach-menu-text">
+                  <span class="attach-menu-title">Файл / документ</span>
+                  <span class="attach-menu-sub">TXT, MD, CSV, PDF, JSON</span>
+                </span>
+              </button>
+            </div>
+          </div>
+          <input type="file" class="file-input" id="photoInput" tabindex="-1" multiple aria-label="Виберіть фото або зробіть знімок" accept="image/*">
+          <input type="file" class="file-input" id="docInput" tabindex="-1" multiple aria-label="Виберіть документ для прикріплення" accept=".txt,.md,.csv,.pdf,.json">
           <textarea class="message-input" id="messageInput" rows="1" placeholder="Повідомлення…" aria-label="Текст повідомлення" enterkeyhint="send" autocomplete="off" autocapitalize="sentences" spellcheck="true"></textarea>
           <button type="button" class="send-btn" id="sendBtn" aria-label="Надіслати повідомлення" disabled>
             <svg class="icon icon-send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 19V5M6.5 10.5 12 5l5.5 5.5"/></svg>
@@ -1760,7 +1831,7 @@ a { color: var(--accent-strong); }
       'app', 'topbar', 'clearChatBtn', 'openSettingsBtn', 'chatWrap', 'chat', 'chatInner',
       'emptyState', 'emptyLead', 'setupCta', 'messageList', 'errorSlot', 'typingSlot',
       'scrollBottomBtn', 'composer', 'composerForm', 'composerBox', 'messageInput', 'sendBtn',
-      'attachBtn', 'fileInput', 'attachTray', 'attachList',
+      'attachBtn', 'attachMenu', 'attachPhotoBtn', 'attachDocBtn', 'photoInput', 'docInput', 'attachTray', 'attachList',
       'toastRegion', 'srLive', 'settingsLayer', 'settingsBackdrop', 'settingsSheet',
       'settingsCloseBtn', 'settingsForm', 'settingsScroll', 'settingsCancelBtn', 'settingsSaveBtn',
       'settingsKey', 'toggleKeyBtn', 'keyHelp', 'keyError', 'settingsModel', 'modelHelp',
@@ -2624,6 +2695,7 @@ a { color: var(--accent-strong); }
     var busy = state.attachmentsBusy > 0;
     els.sendBtn.disabled = state.pending || busy || !hasContent;
     if (els.attachBtn) els.attachBtn.disabled = busy;
+    if (busy) closeAttachMenu(false);
     els.sendBtn.classList.toggle('is-loading', state.pending);
     els.sendBtn.setAttribute('aria-label', state.pending ? 'Надсилання…' : 'Надіслати повідомлення');
     els.sendBtn.setAttribute('aria-busy', state.pending ? 'true' : 'false');
@@ -2745,6 +2817,7 @@ a { color: var(--accent-strong); }
   }
 
   function openLayer(layer, focusTarget, restoreTarget) {
+    closeAttachMenu(false);
     var active = document.activeElement;
     var trigger = restoreTarget !== undefined
       ? restoreTarget
@@ -3964,6 +4037,7 @@ a { color: var(--accent-strong); }
   }
 
   function sendMessage() {
+    closeAttachMenu(false);
     if (state.pending || state.attachmentsBusy > 0) return;
     var text = els.messageInput.value.trim();
     var attachments = sanitizeAttachments(state.attachments);
@@ -4237,7 +4311,9 @@ a { color: var(--accent-strong); }
     state.error = null;
     state.attachments = [];
     state.attachEpoch += 1;
-    try { els.fileInput.value = ''; } catch (e) {}
+    closeAttachMenu(false);
+    resetFileInputValue(els.photoInput);
+    resetFileInputValue(els.docInput);
     els.messageInput.value = '';
     autoGrow();
 
@@ -4595,9 +4671,9 @@ a { color: var(--accent-strong); }
     announce(removedName ? 'Файл «' + removedName + '» прибрано.' : 'Файл прибрано.');
   }
 
-  /* Звужує список типів у системному виборі файлів відповідно до можливостей активного сервісу. */
+  /* Звужує список типів у системному виборі документів відповідно до можливостей активного сервісу. */
   function updateFileInputAccept() {
-    var input = els.fileInput;
+    var input = els.docInput;
     if (!input) return;
     var all = input.getAttribute('data-accept-all');
     if (all === null) {
@@ -4615,10 +4691,86 @@ a { color: var(--accent-strong); }
     for (var i = 0; i < tokens.length; i++) {
       var token = tokens[i].trim();
       if (!token) continue;
-      if (token.toLowerCase() === 'application/pdf') continue;
+      var lower = token.toLowerCase();
+      if (lower === 'application/pdf' || lower === '.pdf') continue;
       kept.push(token);
     }
     input.setAttribute('accept', kept.join(','));
+  }
+
+  /* ============================================================
+     Меню вкладення: фото (камера/галерея) або документ
+     ============================================================ */
+
+  function isAttachMenuOpen() {
+    return !!(els.attachMenu && !els.attachMenu.hidden);
+  }
+
+  function openAttachMenu() {
+    if (!els.attachMenu || state.attachmentsBusy > 0) return;
+    els.attachMenu.hidden = false;
+    if (els.attachBtn) els.attachBtn.setAttribute('aria-expanded', 'true');
+  }
+
+  function closeAttachMenu(returnFocus) {
+    if (!els.attachMenu || els.attachMenu.hidden) return false;
+    els.attachMenu.hidden = true;
+    if (els.attachBtn) els.attachBtn.setAttribute('aria-expanded', 'false');
+    if (returnFocus && els.attachBtn) focusElement(els.attachBtn);
+    return true;
+  }
+
+  function toggleAttachMenu() {
+    if (isAttachMenuOpen()) closeAttachMenu(false);
+    else openAttachMenu();
+  }
+
+  function resetFileInputValue(input) {
+    if (!input) return;
+    try { input.value = ''; } catch (e) {}
+  }
+
+  /* click() викликаємо синхронно в обробнику жесту, щоб iOS Safari відкрив вибір фото або документів. */
+  function chooseAttachInput(input) {
+    closeAttachMenu(true);
+    if (!input) return;
+    resetFileInputValue(input);
+    try { input.click(); } catch (e) {}
+  }
+
+  function onAttachMenuOutside(e) {
+    if (!isAttachMenuOpen()) return;
+    var target = e ? e.target : null;
+    if (target && (els.attachMenu.contains(target) || (els.attachBtn && els.attachBtn.contains(target)))) return;
+    closeAttachMenu(false);
+  }
+
+  function onAttachMenuFocusIn(e) {
+    if (!isAttachMenuOpen()) return;
+    var target = e ? e.target : null;
+    if (target && (els.attachMenu.contains(target) || (els.attachBtn && els.attachBtn.contains(target)))) return;
+    closeAttachMenu(false);
+  }
+
+  function onAttachMenuKeyDown(e) {
+    if (e.key !== 'Escape' && e.key !== 'Esc') return;
+    if (state.modal || !isAttachMenuOpen()) return;
+    e.preventDefault();
+    closeAttachMenu(true);
+  }
+
+  function onFileInputChange(e) {
+    var input = e && e.target ? e.target : null;
+    var picked = [];
+    var files = input && input.files ? input.files : null;
+    if (files) {
+      for (var i = 0; i < files.length; i++) picked.push(files[i]);
+    }
+    resetFileInputValue(input);
+    if (!picked.length) return;
+    handleAttachFiles(picked).catch(function () {
+      showToast('Не вдалося додати файл. Спробуйте ще раз.', 'error');
+    });
   }
 
   /* ============================================================
@@ -4682,21 +4834,22 @@ a { color: var(--accent-strong); }
 
     els.attachBtn.addEventListener('click', function () {
       if (state.attachmentsBusy > 0) return;
-      els.fileInput.click();
+      toggleAttachMenu();
     });
-    els.fileInput.addEventListener('change', function () {
-      var picked = [];
-      var files = els.fileInput.files;
-      if (files) {
-        for (var i = 0; i < files.length; i++) picked.push(files[i]);
-      }
-      try { els.fileInput.value = ''; } catch (e) {}
-      if (!picked.length) return;
-      handleAttachFiles(picked).catch(function () {
-        showToast('Не вдалося додати файл. Спробуйте ще раз.', 'error');
-      });
+    els.attachPhotoBtn.addEventListener('click', function () {
+      chooseAttachInput(els.photoInput);
     });
+    els.attachDocBtn.addEventListener('click', function () {
+      chooseAttachInput(els.docInput);
+    });
+    els.photoInput.addEventListener('change', onFileInputChange);
+    els.docInput.addEventListener('change', onFileInputChange);
     els.attachList.addEventListener('click', onAttachListClick);
+
+    document.addEventListener('pointerdown', onAttachMenuOutside, true);
+    document.addEventListener('click', onAttachMenuOutside);
+    document.addEventListener('focusin', onAttachMenuFocusIn);
+    document.addEventListener('keydown', onAttachMenuKeyDown);
 
     els.chat.addEventListener('scroll', updateScrollButton, { passive: true });
     els.scrollBottomBtn.addEventListener('click', function () {
