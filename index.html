@@ -1,0 +1,4570 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#F3EFE6">
+<meta name="color-scheme" content="light">
+<meta name="format-detection" content="telephone=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Співрозмовник">
+<meta name="application-name" content="Співрозмовник">
+<meta name="description" content="Співрозмовник — простий і зручний чат зі штучним інтелектом. Google Gemini, OpenRouter, Groq та інші OpenAI-сумісні сервіси.">
+<title>Співрозмовник — простий чат зі ШІ</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12.5' fill='%231B5B49'/%3E%3Crect x='8.5' y='11.5' width='23' height='16.5' rx='5.5' fill='%23FBF6EA'/%3E%3Cpath d='M14.5 27.2v6.2l6.9-6.2z' fill='%23FBF6EA'/%3E%3Ccircle cx='14.8' cy='19.7' r='1.9' fill='%23CC8D35'/%3E%3Ccircle cx='20' cy='19.7' r='1.9' fill='%231B5B49'/%3E%3Ccircle cx='25.2' cy='19.7' r='1.9' fill='%231B5B49'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAYAAAA9zQYyAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAgOSURBVHhe7d3Nj9VUGMdx/hJ37tyx0o1sjIkm6kJM0PiSzEbwJQEXsJgEcDGbkUAENBAC0VEzRsGAL5CAhsj4TuQlQJggiKKgxIkSUIwuan6TXILPmXun7W3POX34Lj4LjLRz2y+d0/bcdsFtj95XAF4ssP8B6DKChisEDVcIGq4QNFwhaLhC0HCFoOEKQcMVgoYrBA1XCBquEDRcIWi4QtBwhaDhCkHDFYKGKwQNVwgarhA0XCFouELQcIWg4QpBwxWChisEDVcIGq4QNFwhaLhC0HCFoOEKQcMVgoYrBA1X3AS9eO2KWcs3jRXrJreiJG2v3ra7/ckHg+3aNZ0MeuHSJcWqLePF1NFDxb9/XUbDjk8fLlZvX1/c+fwTwbbPXaeC1tFEG9vuALRn+tyx2bjtvshVJ4IeGR8l5MTO/3iqWLZhTbBvcpN10BpaMKzIiw4si1aMBPsqF9kG/cDoc8XFS2eCDYr0ZmbOz/7WtPssB1kGrV9t1678HGxI5CXHsXV2QStmu+GQr7GJzcE+TCmroDXM4MjcPTkNP7IJWtc8GTN3kw5C9658OtinKWQT9Dcnvgg2FLpDl/VyuNOYRdD6lWU3ELonh5PELILmpokPGjKmPkonD1r/qu2GQXdt3Lkj2McxJQ9acwXsRkF36aZLyqN00qB1ZcNuEHSfpqLafR1L0qB1Ud5uDHTfa3vfDvZ1LEmD5lKdTzo5tPs6lmRBa5xlNwT8SDUjL1nQjJ99SzWOTha0PrDdCPBD3y6y+zyGZEEzq863VLPwkgXNDRXf9I1yu89jSBa0PrDdCPCDoOEKQcMVgoYrBA1XCBquEDRcIWi4QtBwhaDhCkHDFYKGKwQNVwgarhA0XCFouELQcIWgE7h++URx5dwnN/x58dvg/xmWnso5deTTG6bPNv+kqBjrqIqgI/rjzL7iu8nHipOv3BU489YjxcyxyeDvVHXg64/7PjN50QsjxeT+XcHfqSrGOuoi6Aj+/uP74sL+0SDiuZzf/WxxfWY6WMZ89Gy35ZvLfeP58bGVtR7yHmMdwyLolinO6dcfCsId5PS2eyoNQxRO1bev3jHycKUhQox1NIGgW3Zh78og2DLOvvNUsKx+ntnwYvA5y9C7Zeyy+omxjiYQdItmTu4MQq3i1y9fDZZp7Tq4J/iMVWx8d0ewTCvGOppC0C2qOtSwNPSwy7SqDgMsDQvsMq0Y62gKQbdEY2AbaB2DxtIan9rPV8egcW6MdTSJoFvy++n3gzjr0LDFLrvnw8/2BZ+vDg0p7LJjrqNJBN2S345MBHHW8cvnLwfL7mnqAd8vDdgmMdbRJIJuybAnhD36h2GX3TPsyVqPorXLjrmOJhF0S67+MBXEWce1n74Klt2jNxHYz1fHoNfbxVhHkwi6RbpKYQOt4tSWu4t/rg5+B7muINjPWIXeaDDfe85jrKMpBN0ijX9tpFXodrldpqWxqf2MVehWtl2mFWMdTSHoFuno2m8y0nymd9w/OwfELtMa5gXuC5cumZ2fYZdpxVhHUwi6ZRoDa+hgg52PZubZZfWj8Wmdl05q1pxdVj8x1tEEgo5AJ4iaHmqjnYuOzFVi7tHJm6Zu2s87Fx0164QWYx3DIuhINPy4NLUuCPhmGjOXGWb0o6HB2BuD3zGi8ewwQ4AY6xgGQSegb6lcPrxt9qRRE5D05/muZlSlb5Bs3T0xe0KnyUH6c9NXGmKsoyqChisEDVcIGq4QNFwhaLhC0HCFoOEKQcMVgoYrBA1XCBqu3HJBj01sDjYC/Ljlgl6+Kd63JxDfLRf04rUrgo0AP3TAsvs8hmRBL1oxEmwE+KHH+Np9HkOyoGM+Zw3x1f3u47CSBS16lYLdEOg+fbmgzvcem5A06I074z3eFfG8d/CDYF/HkjTo2A/hRhzLNqwJ9nUsSYOWFO//QHs03Bj2CU/DSB701j1vBhsF3fVRQ4/9rSt50PrXzFHaBx2d9RwQu49jSh60rN6+Ptg46B79trX7NrYsgtYlHo7S3ZbD0VmyCFp0Kzz1w1FQX8orGzfLJmhZtWU82FDIn+4n2H2ZSlZBC1c9uiX1VQ0ru6Al1ntAMBzFnOoWdz9ZBi1c+chbDlc05pJt0KITxVSPg8XcdOKeywngXLIOWnTjRUcDroCkp6FgDpfmBsk+6B5tyMkDu4KNjPZprDzse8Zj6UzQPTpi61eepihy1G6PItbXqHI/IludC/pmOsPWOFv0pcw2TR09FOz0FBSa/dmaoq9NaVumnC03rE4HHZN2uI0rJv020pUf+3Ph/wi6pJRBa56LvgxhfyaECLqkVEHrlWxdHgLERtAlpQha67Q/BwYj6JJiBq2bSTo5sz8D5kfQJcUKWm+J7dqlspwQdEkxgs51fkSXEHRJbQatIcbI+GiwTlRH0CW1FfTx6cOzz/mz60M9BF1SG0Frsk9u84m7jqBLajJo3fVL9bhZ7wi6pKaCnj53LNmTOW8FBF1SE0FrhiB3/dpF0CUNEzQTi+Ih6JLqBs3EorgIuqQ6QTOxKD6CLqlq0EwsSoOgSyobNBOL0iLoksoEzcSi9Ai6pPmCZmJRHgi6pH5BM7EoLwRd0lxBM7EoPwRdkg2aiUV5IuiSekEzsShvBF2SgmZiUf4IuiTdvuauX/4IGq4QNFwhaLhC0HCFoOEKQcMVgoYrBA1XCBquEDRcIWi4QtBwhaDhCkHDFYKGKwQNVwgarhA0XCFouELQcIWg4QpBwxWChisEDVcIGq78B6mibVB6LvavAAAAAElFTkSuQmCC">
+<style>
+/* ============================================================
+   Співрозмовник — простий чат зі ШІ
+   Тепла «паперова» тема, великі елементи, iOS 15 Safari
+   ============================================================ */
+:root {
+  --paper: #f4f0e7;
+  --paper-deep: #e9e3d6;
+  --surface: #fffefb;
+  --surface-soft: #f9f6ef;
+  --ink: #1a2620;
+  --ink-soft: #55625b;
+  --line: #e3dccf;
+  --line-strong: #c6bca8;
+  --accent: #1c5c4b;
+  --accent-strong: #144536;
+  --accent-soft: #e0ede7;
+  --accent-tint: #eff5f1;
+  --ochre: #d2933a;
+  --ochre-soft: #f6e8cc;
+  --danger: #a33c28;
+  --danger-strong: #842c1c;
+  --danger-soft: #f8e9e2;
+  --shadow-card: 0 1px 2px rgba(30, 40, 30, .035), 0 8px 24px rgba(70, 55, 25, .055);
+  --shadow-float: 0 2px 6px rgba(60, 45, 25, .06), 0 12px 28px rgba(60, 45, 25, .08);
+  --chat-font: 18px;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --font-ui: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html {
+  height: 100%;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: 18px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none;
+}
+button, input, textarea { font: inherit; color: inherit; }
+button {
+  margin: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-appearance: none;
+  appearance: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+button:disabled { cursor: default; }
+input, textarea {
+  -webkit-appearance: none;
+  appearance: none;
+  border-radius: 0;
+}
+a { color: var(--accent-strong); }
+::selection { background: #f0d6a0; color: var(--ink); }
+:focus { outline: none; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.sr-only {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+.icon { display: block; width: 20px; height: 20px; flex: none; }
+
+/* ---------- Каркас і висота екрана (iOS) ---------- */
+.app {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  width: 100%;
+  height: 100vh;
+  height: -webkit-fill-available;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--paper);
+  isolation: isolate;
+}
+
+/* ---------- Шапка ---------- */
+.topbar {
+  flex: none;
+  position: relative;
+  z-index: 20;
+  background: var(--paper);
+  border-bottom: 1px solid rgba(95, 82, 55, .12);
+  padding-top: calc(8px + var(--safe-top));
+  padding-right: calc(14px + var(--safe-right));
+  padding-bottom: 8px;
+  padding-left: calc(14px + var(--safe-left));
+}
+.topbar-inner {
+  max-width: 780px;
+  margin: 0 auto;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  margin-right: auto;
+}
+.brand-mark { display: block; width: 34px; height: 34px; flex: none; }
+.brand-mark svg { display: block; width: 100%; height: 100%; }
+.brand-name {
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -.025em;
+  color: var(--ink);
+  white-space: nowrap;
+  line-height: 1.1;
+}
+.top-actions { display: flex; align-items: center; gap: 4px; flex: none; }
+.clear-btn, .settings-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 22px;
+  color: var(--ink);
+  font-size: 15.5px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  transition: background-color .15s ease, border-color .15s ease, transform .12s ease, color .15s ease;
+}
+.clear-btn { padding: 0 10px; color: var(--ink-soft); }
+.clear-btn .icon { width: 21px; height: 21px; }
+.clear-btn-label { display: none; margin-left: 6px; }
+.settings-btn {
+  gap: 7px;
+  padding: 0 14px 0 12px;
+  background: var(--surface);
+  border: 1px solid #d5ccbb;
+  box-shadow: 0 1px 2px rgba(60, 45, 25, .05);
+}
+.settings-btn .icon { width: 19px; height: 19px; color: var(--accent); }
+.settings-btn-label { display: none; }
+@media (max-width: 479px) {
+  .settings-btn { width: 44px; padding: 0; }
+}
+@media (min-width: 480px) {
+  .settings-btn-label { display: inline; }
+}
+@media (min-width: 600px) {
+  .clear-btn { padding: 0 12px; }
+  .clear-btn-label { display: inline; }
+}
+.clear-btn:active { background: rgba(163, 60, 40, .09); color: var(--danger-strong); }
+.settings-btn:active { transform: scale(.97); background: var(--accent-tint); }
+@media (hover: hover) and (pointer: fine) {
+  .clear-btn:hover { background: rgba(163, 60, 40, .08); color: var(--danger-strong); }
+  .settings-btn:hover { border-color: var(--accent); }
+}
+
+/* ---------- Область переписки ---------- */
+.chat-wrap {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+}
+.chat {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  background-color: var(--paper);
+  background-image: radial-gradient(rgba(28, 92, 75, .085) 1px, transparent 1.3px);
+  background-size: 24px 24px;
+  background-position: 0 0;
+  padding-top: 18px;
+  padding-right: calc(16px + var(--safe-right));
+  padding-bottom: 24px;
+  padding-left: calc(16px + var(--safe-left));
+}
+.chat-inner {
+  width: 100%;
+  max-width: 780px;
+  min-height: 100%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------- Порожній екран ---------- */
+.empty {
+  width: 100%;
+  max-width: 440px;
+  margin: auto;
+  padding: 16px 0 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.empty-art {
+  width: 88px;
+  height: 88px;
+  flex: none;
+  margin: 0 0 20px;
+}
+.empty-art svg { display: block; width: 100%; height: 100%; }
+.empty-copy { min-width: 0; max-width: 100%; }
+.empty-copy h1 {
+  margin: 0 0 10px;
+  font-size: 32px;
+  line-height: 1.1;
+  font-weight: 750;
+  letter-spacing: -.035em;
+  color: var(--ink);
+}
+.empty-lead {
+  margin: 0 auto;
+  max-width: 340px;
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+.setup-cta {
+  width: 100%;
+  max-width: 350px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 64px;
+  margin: 26px auto 0;
+  padding: 10px 14px 10px 11px;
+  text-align: left;
+  color: #fffdf8;
+  background: var(--accent);
+  border: 1px solid var(--accent-strong);
+  border-radius: 21px;
+  box-shadow: 0 2px 0 rgba(20, 69, 54, .22), 0 14px 28px rgba(28, 92, 75, .20);
+  transition: transform .14s ease, background-color .16s ease;
+}
+.setup-cta:active { transform: scale(.985); background: var(--accent-strong); }
+.setup-cta-icon {
+  width: 44px; height: 44px;
+  flex: none;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 14px;
+  background: rgba(255, 253, 248, .14);
+  color: #f4d18e;
+}
+.setup-cta-icon .icon { width: 23px; height: 23px; }
+.setup-cta-text { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.setup-cta-title { font-size: 18px; font-weight: 700; line-height: 1.2; }
+.setup-cta-sub { font-size: 15px; line-height: 1.3; color: #dceae4; }
+.setup-cta-arrow { flex: none; opacity: .9; }
+.setup-cta-arrow .icon { width: 20px; height: 20px; }
+@media (hover: hover) and (pointer: fine) {
+  .setup-cta:hover { background: #216756; }
+}
+
+/* ---------- Повідомлення ---------- */
+.message-list { display: flex; flex-direction: column; gap: 16px; }
+.message-list:empty { display: none; }
+.msg { width: 100%; }
+.message-list .msg:last-child { animation: msgIn .24s cubic-bezier(.2, .7, .2, 1) both; }
+@keyframes msgIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.msg--user { display: flex; justify-content: flex-end; }
+.msg--user .msg-bubble {
+  max-width: 86%;
+  padding: 11px 16px 12px;
+  color: #fffdf8;
+  background: var(--accent);
+  border-radius: 22px 22px 8px 22px;
+  box-shadow: 0 1px 1px rgba(20, 69, 54, .1), 0 8px 18px rgba(28, 92, 75, .15);
+}
+.msg--user .msg-text { white-space: pre-wrap; }
+.msg--assistant { display: flex; align-items: flex-start; gap: 9px; }
+.msg-avatar { width: 30px; height: 30px; flex: none; margin-top: 2px; }
+.msg-avatar svg { display: block; width: 100%; height: 100%; }
+.msg--assistant .msg-col {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.msg--assistant .msg-bubble {
+  max-width: 100%;
+  padding: 12px 15px 13px;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid #ece5d8;
+  border-radius: 8px 22px 22px 22px;
+  box-shadow: var(--shadow-card);
+}
+.msg-text {
+  font-size: var(--chat-font);
+  line-height: 1.55;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+  -webkit-user-select: text;
+  user-select: text;
+}
+.msg-text > *:first-child { margin-top: 0; }
+.msg-text > *:last-child { margin-bottom: 0; }
+.msg-text p { margin: 0 0 .72em; }
+.msg-text p:last-child { margin-bottom: 0; }
+.msg-text ul, .msg-text ol { margin: .5em 0 .8em; padding-left: 1.45em; }
+.msg-text ul { padding-left: 1.25em; }
+.msg-text li { margin: .3em 0; padding-left: .1em; }
+.msg-text li::marker { color: var(--accent); font-weight: 650; }
+.msg-text strong { font-weight: 700; color: #12201a; }
+.msg-text em { font-style: italic; }
+.msg-text .md-h {
+  margin: .85em 0 .35em;
+  font-size: 1.04em;
+  font-weight: 700;
+  line-height: 1.32;
+  color: #12201a;
+}
+.msg-text code {
+  font-family: var(--font-mono);
+  font-size: .93em;
+  padding: .1em .36em;
+  border-radius: 7px;
+  background: #f3eee4;
+  border: 1px solid #e6dfd1;
+  color: #1e2f27;
+}
+.msg-text pre {
+  margin: .6em 0 .8em;
+  padding: 12px 13px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  background: #f6f2e9;
+  border: 1px solid #e6dfd1;
+  border-radius: 14px;
+}
+.msg-text pre code {
+  display: block;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  font-size: .93em;
+  line-height: 1.52;
+  white-space: pre;
+  overflow-wrap: normal;
+}
+.msg-text a {
+  color: var(--accent-strong);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  overflow-wrap: break-word;
+}
+.msg-text hr { border: 0; border-top: 1px solid var(--line); margin: .9em 0; }
+
+.msg-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 9px;
+}
+.action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 0 14px 0 12px;
+  font-size: 15.5px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--ink);
+  background: rgba(255, 254, 251, .72);
+  border: 1px solid #d3c9b7;
+  border-radius: 14px;
+  transition: background-color .15s ease, border-color .15s ease, color .15s ease, transform .12s ease;
+}
+.action-btn .icon { width: 18px; height: 18px; color: var(--accent); }
+.action-btn:active { transform: scale(.97); background: var(--accent-tint); border-color: var(--accent); }
+.action-btn.is-active,
+.action-btn.is-done {
+  color: var(--accent-strong);
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+@media (hover: hover) and (pointer: fine) {
+  .action-btn:hover { background: #fff; border-color: var(--accent); }
+}
+
+/* ---------- Помилка запиту ---------- */
+#errorSlot:not(:empty) { margin-top: 16px; }
+.error-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  padding: 14px 14px 11px;
+  background: #fdf2ec;
+  border: 1px solid #ecc4b5;
+  border-radius: 20px;
+  color: #40241c;
+}
+.error-icon {
+  width: 30px; height: 30px;
+  flex: none;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 50%;
+  color: #fffdf8;
+  background: var(--danger);
+}
+.error-icon .icon { width: 19px; height: 19px; }
+.error-body { flex: 1 1 auto; min-width: 0; }
+.error-title { font-size: 17px; font-weight: 700; line-height: 1.3; margin-bottom: 3px; color: #3a1d15; }
+.error-text {
+  font-size: 16.5px;
+  line-height: 1.46;
+  color: #4c2a20;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+  -webkit-user-select: text;
+  user-select: text;
+}
+.error-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; margin-left: -4px; }
+
+/* ---------- Індикатор «думає» ---------- */
+#typingSlot:not(:empty) { margin-top: 16px; }
+.typing { display: flex; align-items: flex-start; gap: 9px; }
+.typing-bubble {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 9px 15px;
+  background: var(--surface);
+  border: 1px solid #ece5d8;
+  border-radius: 8px 22px 22px 22px;
+  box-shadow: var(--shadow-card);
+  color: var(--ink-soft);
+  font-size: 16.5px;
+  line-height: 1.3;
+}
+.typing-dots { display: inline-flex; align-items: center; gap: 4px; flex: none; }
+.typing-dots i {
+  display: block;
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: typingDot 1.15s infinite ease-in-out;
+}
+.typing-dots i:nth-child(2) { animation-delay: .16s; background: #4b8372; }
+.typing-dots i:nth-child(3) { animation-delay: .32s; background: var(--ochre); }
+@keyframes typingDot {
+  0%, 60%, 100% { transform: translateY(0); opacity: .45; }
+  30% { transform: translateY(-4px); opacity: 1; }
+}
+
+/* ---------- Кнопка «вниз» ---------- */
+.scroll-bottom {
+  position: absolute;
+  right: calc(16px + var(--safe-right));
+  bottom: 14px;
+  z-index: 6;
+  width: 46px; height: 46px;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid #d3c9b7;
+  border-radius: 50%;
+  box-shadow: var(--shadow-float);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px) scale(.96);
+  transition: opacity .18s ease, transform .18s ease, visibility 0s linear .18s;
+}
+.scroll-bottom.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition: opacity .18s ease, transform .18s ease, visibility 0s linear 0s;
+}
+.scroll-bottom:active { background: var(--accent-tint); border-color: var(--accent); }
+@media (min-width: 820px) {
+  .scroll-bottom { right: calc((100% - 780px) / 2 + 16px); }
+}
+/* ---------- Поле вводу ---------- */
+.composer {
+  flex: none;
+  position: relative;
+  z-index: 15;
+  background: var(--paper);
+  border-top: 1px solid rgba(95, 82, 55, .12);
+  padding-top: 10px;
+  padding-right: calc(14px + var(--safe-right));
+  padding-bottom: calc(10px + var(--safe-bottom));
+  padding-left: calc(14px + var(--safe-left));
+}
+.composer-inner { max-width: 780px; margin: 0 auto; }
+.composer-box {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  padding: 5px 5px 5px 18px;
+  background: var(--surface);
+  border: 1px solid #d4cab8;
+  border-radius: 27px;
+  box-shadow: 0 1px 2px rgba(60, 45, 25, .04), 0 10px 24px rgba(60, 45, 25, .06);
+  transition: border-color .16s ease, box-shadow .16s ease;
+}
+.composer-box:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(28, 92, 75, .12), 0 10px 24px rgba(60, 45, 25, .06);
+}
+.message-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: block;
+  margin: 0;
+  padding: 10px 0 9px;
+  min-height: 46px;
+  max-height: 168px;
+  overflow-y: hidden;
+  resize: none;
+  border: 0;
+  outline: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: max(var(--chat-font), 16px);
+  line-height: 1.42;
+  font-weight: 400;
+  caret-color: var(--accent);
+}
+.message-input::placeholder { color: #7a857e; opacity: 1; }
+.composer-box:focus-within .message-input:focus-visible { outline: none; }
+.send-btn {
+  flex: none;
+  width: 46px; height: 46px;
+  display: flex; align-items: center; justify-content: center;
+  padding: 0;
+  color: #fffdf8;
+  background: var(--accent);
+  border-radius: 50%;
+  box-shadow: 0 4px 10px rgba(28, 92, 75, .22);
+  transition: background-color .16s ease, color .16s ease, transform .12s ease, box-shadow .16s ease;
+}
+.send-btn .icon-send { width: 21px; height: 21px; }
+.send-btn .spinner {
+  display: none;
+  width: 20px; height: 20px;
+  border: 2.5px solid rgba(255, 253, 248, .35);
+  border-top-color: #fffdf8;
+  border-radius: 50%;
+  animation: spin .8s linear infinite;
+}
+.send-btn.is-loading .icon-send { display: none; }
+.send-btn.is-loading .spinner { display: block; }
+.send-btn:disabled { color: #8fa49a; background: #e4ebe7; box-shadow: none; }
+.send-btn.is-loading:disabled { color: #fffdf8; background: var(--accent); box-shadow: 0 4px 10px rgba(28, 92, 75, .22); }
+.send-btn:active:not(:disabled) { transform: scale(.94); background: var(--accent-strong); }
+@media (hover: hover) and (pointer: fine) {
+  .send-btn:hover:not(:disabled) { background: var(--accent-strong); }
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ---------- Модальні вікна ---------- */
+.modal-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity .22s ease, visibility 0s linear .22s;
+}
+.modal-layer.is-open {
+  visibility: visible;
+  opacity: 1;
+  transition: opacity .22s ease, visibility 0s linear 0s;
+}
+.modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(18, 28, 23, .56);
+}
+.sheet {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 620px;
+  max-height: calc(100% - var(--safe-top) - 10px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--surface);
+  border-radius: 28px 28px 0 0;
+  box-shadow: 0 -12px 44px rgba(10, 18, 14, .22);
+  transform: translateY(28px);
+  transition: transform .26s cubic-bezier(.2, .8, .2, 1);
+}
+.modal-layer.is-open .sheet { transform: translateY(0); }
+.sheet:focus { outline: none; }
+.sheet-head {
+  flex: none;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 20px 16px 10px 22px;
+}
+.sheet-head-text { min-width: 0; padding-top: 1px; }
+.sheet-head h2 {
+  margin: 0 0 3px;
+  font-size: 25px;
+  line-height: 1.18;
+  font-weight: 750;
+  letter-spacing: -.03em;
+  color: var(--ink);
+}
+.sheet-sub { margin: 0; font-size: 15px; line-height: 1.35; color: var(--ink-soft); }
+.sheet-close {
+  flex: none;
+  width: 44px; height: 44px;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--ink);
+  background: var(--surface-soft);
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  transition: background-color .15s ease, transform .12s ease;
+}
+.sheet-close .icon { width: 20px; height: 20px; }
+.sheet-close:active { transform: scale(.94); background: var(--paper-deep); }
+.settings-form {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.sheet-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  padding: 6px 20px 10px 20px;
+}
+.sheet-foot {
+  flex: none;
+  display: flex;
+  gap: 10px;
+  padding: 12px 20px calc(12px + var(--safe-bottom));
+  background: var(--surface);
+  border-top: 1px solid #efe9dd;
+}
+.btn {
+  flex: 1 1 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 52px;
+  padding: 0 16px;
+  border-radius: 16px;
+  font-size: 17.5px;
+  font-weight: 650;
+  line-height: 1.15;
+  text-align: center;
+  transition: background-color .15s ease, border-color .15s ease, transform .12s ease, opacity .15s ease;
+}
+.btn .icon { width: 19px; height: 19px; }
+.btn:active { transform: scale(.98); }
+.btn--primary { color: #fffdf8; background: var(--accent); border: 1px solid var(--accent); box-shadow: 0 3px 10px rgba(28, 92, 75, .20); }
+.btn--primary:active { background: var(--accent-strong); }
+.btn--secondary { color: var(--ink); background: var(--surface); border: 1px solid #cfc5b3; }
+.btn--secondary:active { background: var(--paper-deep); }
+.btn--danger { color: #fffdf8; background: var(--danger); border: 1px solid var(--danger); box-shadow: 0 3px 10px rgba(132, 44, 28, .20); }
+.btn--danger:active { background: var(--danger-strong); }
+.btn--small { flex: none; min-height: 44px; padding: 0 14px; border-radius: 13px; font-size: 15.5px; box-shadow: none; }
+.btn--ghost { color: var(--ink-soft); background: transparent; border: 1px solid transparent; }
+.btn--ghost:active { background: rgba(26, 38, 32, .07); }
+@media (hover: hover) and (pointer: fine) {
+  .btn--primary:hover { background: var(--accent-strong); }
+  .btn--secondary:hover { background: var(--surface-soft); border-color: var(--accent); }
+  .btn--danger:hover { background: var(--danger-strong); }
+  .btn--ghost:hover { background: rgba(26, 38, 32, .06); }
+  .sheet-close:hover { background: var(--paper); }
+}
+
+/* ---------- Поля налаштувань ---------- */
+.provider-fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+.field-label {
+  display: block;
+  margin: 0 0 7px 2px;
+  font-size: 16px;
+  line-height: 1.3;
+  font-weight: 650;
+  color: var(--ink);
+}
+.field-label--legend { padding: 0; }
+.provider-options { display: flex; flex-direction: column; gap: 8px; }
+.provider-option {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 62px;
+  padding: 9px 13px;
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  border-radius: 18px;
+  cursor: pointer;
+  transition: border-color .15s ease, background-color .15s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.provider-option.is-checked {
+  background: var(--accent-tint);
+  border-color: var(--accent);
+}
+.provider-input {
+  position: absolute;
+  width: 1px; height: 1px;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.provider-radio {
+  width: 24px; height: 24px;
+  flex: none;
+  display: flex; align-items: center; justify-content: center;
+  border: 2px solid #a99f8c;
+  border-radius: 50%;
+  background: #fff;
+  transition: border-color .15s ease;
+}
+.provider-radio::after {
+  content: "";
+  width: 12px; height: 12px;
+  border-radius: 50%;
+  background: var(--accent);
+  transform: scale(0);
+  transition: transform .15s ease;
+}
+.provider-option.is-checked .provider-radio { border-color: var(--accent); }
+.provider-option.is-checked .provider-radio::after { transform: scale(1); }
+.provider-input:focus-visible ~ .provider-radio { outline: 3px solid var(--ink); outline-offset: 2px; }
+.provider-text { min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.provider-name { font-size: 17px; font-weight: 700; line-height: 1.28; color: var(--ink); }
+.provider-option.is-checked .provider-name { color: var(--accent-strong); }
+.provider-desc { font-size: 14.5px; line-height: 1.34; color: var(--ink-soft); }
+.field { margin-top: 17px; }
+.text-input, .text-area {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0 14px;
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid var(--line-strong);
+  border-radius: 14px;
+  font-family: var(--font-ui);
+  font-size: 18px;
+  line-height: 1.4;
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+.text-input { height: 52px; }
+.text-area {
+  min-height: 98px;
+  padding: 11px 14px;
+  line-height: 1.45;
+  resize: vertical;
+}
+.text-input::placeholder, .text-area::placeholder { color: #7c867f; opacity: 1; }
+.text-input:focus, .text-area:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(28, 92, 75, .13);
+}
+.text-input.has-error { border-color: var(--danger); }
+.text-input.has-error:focus { box-shadow: 0 0 0 3px rgba(163, 60, 40, .15); }
+.input-wrap { position: relative; }
+.text-input--with-btn { padding-right: 56px; }
+.input-eye {
+  position: absolute;
+  top: 4px; right: 4px;
+  width: 44px; height: 44px;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--ink-soft);
+  border-radius: 11px;
+}
+.input-eye .icon { width: 21px; height: 21px; }
+.input-eye:active { background: var(--paper-deep); }
+@media (hover: hover) and (pointer: fine) {
+  .input-eye:hover { background: var(--surface-soft); color: var(--ink); }
+  .provider-option:hover { border-color: var(--accent); }
+}
+.field-help {
+  margin: 7px 2px 0;
+  font-size: 14.5px;
+  line-height: 1.42;
+  color: var(--ink-soft);
+}
+.field-error {
+  margin: 7px 2px 0;
+  font-size: 15px;
+  line-height: 1.38;
+  font-weight: 550;
+  color: var(--danger-strong);
+}
+.nowrap { white-space: nowrap; }
+.form-divider { height: 1px; margin: 19px 0 0; background: #efe9dd; }
+.field--font { margin-top: 17px; }
+.font-stepper {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 2px;
+  padding: 5px;
+  background: var(--surface-soft);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+}
+.font-btn {
+  width: 58px; height: 46px;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid var(--line-strong);
+  border-radius: 13px;
+  box-shadow: 0 1px 2px rgba(60, 45, 25, .06);
+  transition: background-color .14s ease, border-color .14s ease, transform .12s ease;
+}
+.font-btn:active:not(:disabled) { transform: scale(.95); background: var(--accent-tint); border-color: var(--accent); }
+.font-btn:disabled { opacity: .45; color: var(--ink-soft); background: var(--surface); box-shadow: none; }
+@media (hover: hover) and (pointer: fine) {
+  .font-btn:hover:not(:disabled) { border-color: var(--accent); background: var(--accent-tint); }
+}
+.font-value {
+  flex: 1 1 auto;
+  min-width: 78px;
+  text-align: center;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  white-space: nowrap;
+}
+.font-unit { font-size: 15.5px; font-weight: 600; color: var(--ink-soft); }
+.font-preview {
+  margin-top: 10px;
+  padding: 11px 14px;
+  min-height: 52px;
+  display: flex;
+  align-items: center;
+  font-size: 18px;
+  line-height: 1.45;
+  color: var(--ink);
+  background: var(--surface-soft);
+  border: 1px dashed #c9bfab;
+  border-radius: 14px;
+  overflow-wrap: break-word;
+}
+
+/* ---------- Підтвердження очищення ---------- */
+.modal-layer--center {
+  align-items: center;
+  padding: calc(18px + var(--safe-top)) calc(18px + var(--safe-right)) calc(18px + var(--safe-bottom)) calc(18px + var(--safe-left));
+}
+.confirm-card {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 400px;
+  padding: 24px 20px 18px;
+  text-align: center;
+  background: var(--surface);
+  border-radius: 28px;
+  box-shadow: 0 24px 60px rgba(8, 15, 11, .30);
+  transform: translateY(10px) scale(.97);
+  transition: transform .22s cubic-bezier(.2, .8, .2, 1);
+}
+.modal-layer.is-open .confirm-card { transform: translateY(0) scale(1); }
+.confirm-card:focus { outline: none; }
+.confirm-icon {
+  width: 56px; height: 56px;
+  margin: 0 auto 12px;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--danger);
+  background: var(--danger-soft);
+  border-radius: 50%;
+}
+.confirm-icon .icon { width: 25px; height: 25px; }
+.confirm-card h2 {
+  margin: 0 0 8px;
+  font-size: 23px;
+  line-height: 1.2;
+  font-weight: 750;
+  letter-spacing: -.025em;
+  color: var(--ink);
+}
+.confirm-card p {
+  margin: 0 auto 20px;
+  max-width: 315px;
+  font-size: 17px;
+  line-height: 1.48;
+  color: var(--ink-soft);
+}
+.confirm-actions { display: flex; gap: 10px; }
+
+/* ---------- Спливні повідомлення ---------- */
+.toast-region {
+  position: absolute;
+  top: calc(var(--safe-top) + 12px);
+  left: 0; right: 0;
+  z-index: 250;
+  display: flex;
+  justify-content: center;
+  padding-left: calc(12px + var(--safe-left));
+  padding-right: calc(12px + var(--safe-right));
+  pointer-events: none;
+}
+.toast {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  max-width: 480px;
+  padding: 12px 16px 12px 13px;
+  color: #fffdf8;
+  background: #182720;
+  border: 1px solid rgba(255, 255, 255, .1);
+  border-radius: 17px;
+  box-shadow: 0 14px 34px rgba(10, 18, 14, .28);
+  font-size: 16.5px;
+  line-height: 1.36;
+  font-weight: 550;
+  opacity: 0;
+  transform: translateY(-10px) scale(.98);
+  transition: opacity .2s ease, transform .2s ease;
+}
+.toast.is-visible { opacity: 1; transform: translateY(0) scale(1); }
+.toast-icon { flex: none; width: 22px; height: 22px; margin-top: 1px; color: #f2c97d; }
+.toast-icon .icon { width: 22px; height: 22px; }
+.toast--success .toast-icon { color: #a9dcc8; }
+.toast--error .toast-icon { color: #ffb8a3; }
+.toast-text { min-width: 0; overflow-wrap: break-word; }
+
+/* ---------- Широкі екрани ---------- */
+@media (min-width: 700px) {
+  .modal-layer { align-items: center; padding: 24px; }
+  .sheet {
+    max-height: calc(100% - 48px);
+    border-radius: 28px;
+    transform: translateY(14px) scale(.985);
+  }
+  .modal-layer.is-open .sheet { transform: none; }
+  .sheet-head { padding: 22px 22px 10px 26px; }
+  .sheet-scroll { padding: 6px 24px 10px 26px; }
+  .sheet-foot { padding: 14px 24px 18px 26px; }
+  .topbar { padding-top: calc(10px + var(--safe-top)); padding-bottom: 10px; }
+}
+
+/* ---------- Менше руху ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---------- Фінальні штрихи ---------- */
+.field-help a {
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2.5px;
+}
+
+.field-help a:hover { color: var(--accent-strong); }
+
+.msg-text blockquote {
+  margin: .75em 0;
+  padding: .5em .85em .5em .9em;
+  border-left: 3px solid var(--accent);
+  border-radius: 0 9px 9px 0;
+  background: var(--surface-soft);
+  color: #35443c;
+}
+
+.msg-text blockquote p { margin: .25em 0; }
+.msg-text del { color: var(--ink-soft); text-decoration-thickness: 1.5px; }
+
+.msg-text pre::-webkit-scrollbar { height: 6px; }
+.msg-text pre::-webkit-scrollbar-thumb { background: var(--line-strong); border-radius: 99px; }
+
+/* ---------- Вкладення у полі вводу ---------- */
+.composer-box {
+  padding: 5px 5px 5px 6px;
+  gap: 4px;
+}
+
+/* Прихований вибір файлів лишаємо в потоці як 1×1, щоб клік працював і в iOS Safari. */
+.file-input {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  opacity: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+.attach-btn {
+  flex: none;
+  width: 44px;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  color: var(--ink-soft);
+  border-radius: 50%;
+  transition: background-color .15s ease, color .15s ease;
+}
+.attach-btn .icon { width: 21px; height: 21px; }
+.attach-btn:active:not(:disabled) { background: var(--accent-tint); color: var(--accent-strong); }
+.attach-btn:disabled { opacity: .45; }
+@media (hover: hover) and (pointer: fine) {
+  .attach-btn:hover:not(:disabled) { background: var(--surface-soft); color: var(--accent-strong); }
+}
+
+.attach-tray { margin: 0 0 8px; }
+.attach-list {
+  list-style: none;
+  margin: 0;
+  padding: 2px 2px 3px;
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.attach-list::-webkit-scrollbar { display: none; }
+.attach-chip {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 250px;
+  min-height: 54px;
+  padding: 4px 4px 4px 6px;
+  background: var(--surface);
+  border: 1px solid #d4cab8;
+  border-radius: 16px;
+  box-shadow: 0 1px 2px rgba(60, 45, 25, .05);
+}
+.attach-thumb {
+  flex: none;
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 10px;
+  background: var(--surface-soft);
+  color: var(--accent);
+}
+.attach-thumb--image { background: var(--paper-deep); }
+.attach-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.attach-thumb .icon { width: 19px; height: 19px; }
+.attach-info { min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.attach-name {
+  max-width: 132px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.25;
+  color: var(--ink);
+}
+.attach-meta { font-size: 12.5px; line-height: 1.25; color: var(--ink-soft); white-space: nowrap; }
+.attach-remove {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  color: var(--ink-soft);
+  border-radius: 12px;
+  transition: background-color .15s ease, color .15s ease;
+}
+.attach-remove .icon { width: 18px; height: 18px; }
+.attach-remove:active { background: var(--danger-soft); color: var(--danger-strong); }
+@media (hover: hover) and (pointer: fine) {
+  .attach-remove:hover { background: var(--danger-soft); color: var(--danger-strong); }
+}
+
+/* ---------- Вкладення в повідомленнях ---------- */
+.msg-attachments {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+.msg-attachments:last-child { margin-bottom: 0; }
+.msg-att--image {
+  width: 148px;
+  height: 148px;
+  max-width: 100%;
+  overflow: hidden;
+  border-radius: 14px;
+  background: rgba(255, 253, 248, .15);
+  border: 1px solid rgba(255, 253, 248, .22);
+}
+.msg-att--image img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.msg-att--file {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+  padding: 7px 10px 7px 8px;
+  background: rgba(255, 253, 248, .14);
+  border: 1px solid rgba(255, 253, 248, .22);
+  border-radius: 12px;
+}
+.msg-att-icon {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  background: rgba(255, 253, 248, .16);
+  color: #f6d9a2;
+}
+.msg-att-icon .icon { width: 17px; height: 17px; }
+.msg-att-text { min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.msg-att-name {
+  font-family: var(--font-ui);
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.25;
+  color: #fffdf8;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+.msg-att-meta { font-size: 12.5px; line-height: 1.25; color: #d5e5de; }
+
+/* ---------- Джерела в інтернеті ---------- */
+.msg-sources {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid #ece5d8;
+  font-family: var(--font-ui);
+}
+.sources-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 7px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--ink-soft);
+}
+.sources-title .icon { width: 16px; height: 16px; color: var(--accent); }
+.sources-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.source-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 7px 10px 7px 7px;
+  color: var(--ink);
+  background: var(--surface-soft);
+  border: 1px solid #e9e1d2;
+  border-radius: 12px;
+  text-decoration: none;
+  transition: background-color .15s ease, border-color .15s ease;
+}
+.source-link:active { background: var(--accent-tint); border-color: var(--accent); }
+.source-num {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1;
+}
+.source-body { min-width: 0; flex: 1 1 auto; display: flex; flex-direction: column; gap: 1px; }
+.source-title {
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.3;
+  color: var(--accent-strong);
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+.source-host { font-size: 12.5px; line-height: 1.3; color: var(--ink-soft); overflow-wrap: anywhere; }
+@media (hover: hover) and (pointer: fine) {
+  .source-link:hover { background: var(--accent-tint); border-color: var(--accent); }
+  .source-link:hover .source-title { text-decoration: underline; text-underline-offset: 2px; }
+}
+
+/* ---------- Перемикач пошуку в налаштуваннях ---------- */
+.field--search { margin-top: 17px; }
+.toggle-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 11px 12px 11px 14px;
+  background: var(--surface-soft);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  cursor: pointer;
+  -webkit-user-select: none;
+  user-select: none;
+  transition: border-color .15s ease, background-color .15s ease;
+}
+.toggle-copy { min-width: 0; flex: 1 1 auto; display: flex; flex-direction: column; gap: 2px; }
+.toggle-title { font-size: 17px; font-weight: 700; line-height: 1.3; color: var(--ink); }
+.toggle-desc { font-size: 14.5px; line-height: 1.36; color: var(--ink-soft); }
+.switch {
+  position: relative;
+  flex: none;
+  width: 54px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.switch-input {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+  z-index: 1;
+}
+.switch-track {
+  position: relative;
+  width: 52px;
+  height: 32px;
+  border-radius: 99px;
+  background: #c9c0ae;
+  transition: background-color .18s ease;
+}
+.switch-thumb {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #fffdf8;
+  box-shadow: 0 1px 3px rgba(40, 30, 15, .25);
+  transition: transform .18s ease;
+}
+.switch-input:checked ~ .switch-track { background: var(--accent); }
+.switch-input:checked ~ .switch-track .switch-thumb { transform: translateX(20px); }
+.switch-input:focus-visible ~ .switch-track { outline: 3px solid var(--ink); outline-offset: 2px; }
+.switch-input:disabled ~ .switch-track { opacity: .5; }
+@media (hover: hover) and (pointer: fine) {
+  .toggle-card:hover { border-color: var(--line-strong); background: #fff; }
+}
+
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <header class="topbar" id="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+            <rect width="40" height="40" rx="12.5" fill="#1B5B49"/>
+            <rect x="8.5" y="11.5" width="23" height="16.5" rx="5.5" fill="#FBF6EA"/>
+            <path d="M14.5 27.2v6.2l6.9-6.2z" fill="#FBF6EA"/>
+            <circle cx="14.8" cy="19.7" r="1.9" fill="#CC8D35"/>
+            <circle cx="20" cy="19.7" r="1.9" fill="#1B5B49"/>
+            <circle cx="25.2" cy="19.7" r="1.9" fill="#1B5B49"/>
+          </svg>
+        </span>
+        <span class="brand-name">Співрозмовник</span>
+      </div>
+      <div class="top-actions">
+        <button type="button" class="clear-btn" id="clearChatBtn" aria-label="Очистити розмову" hidden>
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16M9.5 7V4.8c0-.4.4-.8.8-.8h3.4c.4 0 .8.4.8.8V7M6.7 7l.8 12.1c0 .5.5.9 1 .9h7c.5 0 1-.4 1-.9L17.3 7M10 11v5.4M14 11v5.4"/></svg>
+          <span class="clear-btn-label">Очистити</span>
+        </button>
+        <button type="button" class="settings-btn" id="openSettingsBtn" aria-label="Налаштування">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2.2"/><circle cx="8" cy="17" r="2.2"/></svg>
+          <span class="settings-btn-label">Налаштування</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="chat-wrap" id="chatWrap">
+    <div class="chat" id="chat" tabindex="-1">
+      <div class="chat-inner" id="chatInner">
+        <section class="empty" id="emptyState" aria-labelledby="emptyTitle">
+          <div class="empty-art" aria-hidden="true">
+            <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="60" cy="60" r="55" fill="#F3E7CE"/>
+              <circle cx="60" cy="60" r="44" fill="#FFFDF8" stroke="#E7DCC7" stroke-width="1.5"/>
+              <rect x="33" y="38" width="54" height="41" rx="14" fill="#1B5B49"/>
+              <path d="M45 79v14l16-14z" fill="#1B5B49"/>
+              <circle cx="47.5" cy="58.5" r="4" fill="#F2D08C"/>
+              <circle cx="60" cy="58.5" r="4" fill="#FBF6EA"/>
+              <circle cx="72.5" cy="58.5" r="4" fill="#FBF6EA"/>
+              <path d="M94 21c1.2 5.9 4.1 8.8 10 10-5.9 1.2-8.8 4.1-10 10-1.2-5.9-4.1-8.8-10-10 5.9-1.2 8.8-4.1 10-10Z" fill="#CC8D35"/>
+              <circle cx="24" cy="88" r="4" fill="#E3C78F"/>
+            </svg>
+          </div>
+          <div class="empty-copy">
+            <h1 id="emptyTitle">Співрозмовник</h1>
+            <p class="empty-lead" id="emptyLead">Простий і зручний чат зі штучним інтелектом.</p>
+          </div>
+          <button type="button" class="setup-cta" id="setupCta">
+            <span class="setup-cta-icon" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="8" cy="15" r="3.6"/><path d="M10.6 12.4 19 4M15.5 7.5 18 10M13 10l2 2"/></svg>
+            </span>
+            <span class="setup-cta-text">
+              <span class="setup-cta-title">Налаштувати підключення</span>
+              <span class="setup-cta-sub">Додайте ключ API, щоб почати розмову</span>
+            </span>
+            <span class="setup-cta-arrow" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </span>
+          </button>
+        </section>
+
+        <div class="message-list" id="messageList" role="log" aria-live="off" aria-label="Повідомлення"></div>
+        <div id="errorSlot"></div>
+        <div id="typingSlot"></div>
+      </div>
+    </div>
+    <button type="button" class="scroll-bottom" id="scrollBottomBtn" aria-label="Прокрутити до останнього повідомлення">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
+    </button>
+  </main>
+
+  <footer class="composer" id="composer">
+    <div class="composer-inner">
+      <form class="composer-form" id="composerForm" novalidate>
+        <div class="attach-tray" id="attachTray" hidden>
+          <ul class="attach-list" id="attachList" aria-label="Прикріплені файли"></ul>
+        </div>
+        <div class="composer-box" id="composerBox">
+          <button type="button" class="attach-btn" id="attachBtn" aria-label="Прикріпити файл" title="Прикріпити файл">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.6 11.2 11.4 20.4a5.4 5.4 0 0 1-7.6-7.6l8.6-8.6a3.6 3.6 0 0 1 5.1 5.1l-8.5 8.5a1.8 1.8 0 0 1-2.6-2.6l7.6-7.6"/></svg>
+          </button>
+          <input type="file" class="file-input" id="fileInput" tabindex="-1" multiple aria-label="Виберіть файли для прикріплення" accept="image/png,image/jpeg,image/webp,application/pdf,text/plain,text/markdown,text/csv,application/json,.txt,.text,.md,.markdown,.csv,.tsv,.json,.jsonl,.ndjson,.xml,.yaml,.yml,.toml,.ini,.cfg,.conf,.log,.js,.mjs,.cjs,.ts,.tsx,.jsx,.css,.scss,.less,.html,.htm,.xhtml,.py,.java,.kt,.kts,.c,.h,.cpp,.hpp,.cs,.go,.rs,.rb,.php,.sh,.bash,.zsh,.bat,.ps1,.sql,.vue,.svelte,.swift,.dart,.lua,.r,.tex,.env,.gitignore,Dockerfile,Makefile">
+          <textarea class="message-input" id="messageInput" rows="1" placeholder="Повідомлення…" aria-label="Текст повідомлення" enterkeyhint="send" autocomplete="off" autocapitalize="sentences" spellcheck="true"></textarea>
+          <button type="button" class="send-btn" id="sendBtn" aria-label="Надіслати повідомлення" disabled>
+            <svg class="icon icon-send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 19V5M6.5 10.5 12 5l5.5 5.5"/></svg>
+            <span class="spinner" aria-hidden="true"></span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </footer>
+
+  <div class="modal-layer" id="settingsLayer" aria-hidden="true">
+    <div class="modal-backdrop" id="settingsBackdrop"></div>
+    <section class="sheet" id="settingsSheet" role="dialog" aria-modal="true" aria-labelledby="settingsTitle" tabindex="-1">
+      <div class="sheet-head">
+        <div class="sheet-head-text">
+          <h2 id="settingsTitle">Налаштування</h2>
+          <p class="sheet-sub">Підключення до ШІ та зручність читання</p>
+        </div>
+        <button type="button" class="sheet-close" id="settingsCloseBtn" aria-label="Закрити налаштування">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <form class="settings-form" id="settingsForm" novalidate>
+        <div class="sheet-scroll" id="settingsScroll">
+          <fieldset class="provider-fieldset">
+            <legend class="field-label field-label--legend">Сервіс</legend>
+            <div class="provider-options">
+              <label class="provider-option is-checked" data-provider-option="gemini">
+                <input class="provider-input" type="radio" name="provider" value="gemini" checked>
+                <span class="provider-radio" aria-hidden="true"></span>
+                <span class="provider-text">
+                  <span class="provider-name">Google Gemini</span>
+                  <span class="provider-desc">Прямий доступ до Gemini Helium, Hydrogen і Flash.</span>
+                </span>
+              </label>
+              <label class="provider-option" data-provider-option="openai">
+                <input class="provider-input" type="radio" name="provider" value="openai">
+                <span class="provider-radio" aria-hidden="true"></span>
+                <span class="provider-text">
+                  <span class="provider-name">OpenRouter</span>
+                  <span class="provider-desc">OpenAI-сумісний API та безкоштовні моделі з :free.</span>
+                </span>
+              </label>
+              <label class="provider-option" data-provider-option="groq">
+                <input class="provider-input" type="radio" name="provider" value="groq">
+                <span class="provider-radio" aria-hidden="true"></span>
+                <span class="provider-text">
+                  <span class="provider-name">Groq</span>
+                  <span class="provider-desc">Швидкі моделі GPT-OSS, Qwen і Llama через OpenAI-сумісний API.</span>
+                </span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="field">
+            <label class="field-label" for="settingsKey">Ключ API</label>
+            <div class="input-wrap">
+              <input class="text-input text-input--with-btn" id="settingsKey" type="password" placeholder="Ваш ключ API" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="keyHelp keyError">
+              <button type="button" class="input-eye" id="toggleKeyBtn" aria-label="Показати ключ" aria-pressed="false">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.5 12s3.6-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.6 6.5-9.5 6.5S2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.8"/></svg>
+              </button>
+            </div>
+            <p class="field-error" id="keyError" hidden></p>
+            <p class="field-help" id="keyHelp"></p>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="settingsModel">Модель</label>
+            <input class="text-input" id="settingsModel" type="text" placeholder="gemini-helium" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="modelHelp modelError">
+            <p class="field-help" id="modelHelp"></p>
+            <p class="field-error" id="modelError" hidden></p>
+          </div>
+
+          <div class="field" id="baseUrlField" hidden>
+            <label class="field-label" for="settingsBaseUrl">Базова адреса (Base URL)</label>
+            <input class="text-input" id="settingsBaseUrl" type="text" placeholder="https://openrouter.ai/api/v1" inputmode="url" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="baseUrlHelp baseUrlError">
+            <p class="field-help" id="baseUrlHelp">Базова адреса для OpenRouter: https://openrouter.ai/api/v1. Можна вказати й повну адресу до /chat/completions.</p>
+            <p class="field-error" id="baseUrlError" hidden></p>
+          </div>
+
+          <div class="field field--search">
+            <label class="toggle-card" for="webSearchToggle">
+              <span class="toggle-copy">
+                <span class="toggle-title" id="webSearchLabel">Пошук в інтернеті</span>
+                <span class="toggle-desc" id="webSearchDesc">Шукати свіжу інформацію та джерела, коли це потрібно для відповіді.</span>
+              </span>
+              <span class="switch">
+                <input class="switch-input" id="webSearchToggle" type="checkbox" aria-labelledby="webSearchLabel" aria-describedby="webSearchDesc webSearchHelp">
+                <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+              </span>
+            </label>
+            <p class="field-help" id="webSearchHelp"></p>
+          </div>
+
+          <div class="form-divider"></div>
+
+          <div class="field">
+            <label class="field-label" for="settingsPrompt">Системна інструкція</label>
+            <textarea class="text-area" id="settingsPrompt" rows="4" aria-describedby="promptHelp"></textarea>
+            <p class="field-help" id="promptHelp">Задає стиль і мову відповідей. Можна залишити порожнім.</p>
+          </div>
+
+          <div class="field field--font">
+            <span class="field-label" id="fontLabel">Розмір тексту в чаті</span>
+            <div class="font-stepper" role="group" aria-labelledby="fontLabel">
+              <button type="button" class="font-btn" id="fontMinusBtn" aria-label="Зменшити шрифт">А−</button>
+              <span class="font-value" id="fontValue" aria-live="polite">18 px</span>
+              <button type="button" class="font-btn" id="fontPlusBtn" aria-label="Збільшити шрифт">А+</button>
+            </div>
+            <div class="font-preview" id="fontPreview">Так виглядатиме текст відповіді.</div>
+          </div>
+        </div>
+        <div class="sheet-foot">
+          <button type="button" class="btn btn--secondary" id="settingsCancelBtn">Скасувати</button>
+          <button type="submit" class="btn btn--primary" id="settingsSaveBtn">Зберегти</button>
+        </div>
+      </form>
+    </section>
+  </div>
+
+  <div class="modal-layer modal-layer--center" id="clearLayer" aria-hidden="true">
+    <div class="modal-backdrop" id="clearBackdrop"></div>
+    <section class="confirm-card" id="clearCard" role="dialog" aria-modal="true" aria-labelledby="clearTitle" aria-describedby="clearDesc" tabindex="-1">
+      <div class="confirm-icon" aria-hidden="true">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 7h16M9.5 7V4.8c0-.4.4-.8.8-.8h3.4c.4 0 .8.4.8.8V7M6.7 7l.8 12.1c0 .5.5.9 1 .9h7c.5 0 1-.4 1-.9L17.3 7M10 11v5.4M14 11v5.4"/></svg>
+      </div>
+      <h2 id="clearTitle">Очистити розмову?</h2>
+      <p id="clearDesc">Усі повідомлення буде видалено з цього пристрою. Цю дію не можна скасувати.</p>
+      <div class="confirm-actions">
+        <button type="button" class="btn btn--secondary" id="clearCancelBtn">Скасувати</button>
+        <button type="button" class="btn btn--danger" id="clearConfirmBtn">Очистити</button>
+      </div>
+    </section>
+  </div>
+
+  <div class="toast-region" id="toastRegion" role="status" aria-live="polite" aria-atomic="true"></div>
+  <div class="sr-only" id="srLive" aria-live="polite" aria-atomic="true"></div>
+</div>
+<script>
+(function () {
+  'use strict';
+
+  /* ============================================================
+     Константи та налаштування за замовчуванням
+     ============================================================ */
+
+  var STORAGE_KEYS = {
+    settings: 'spivrozmovnyk.settings.v1',
+    messages: 'spivrozmovnyk.messages.v1'
+  };
+
+  var FONT_MIN = 15;
+  var FONT_MAX = 26;
+  var REQUEST_TIMEOUT_MS = 120000;
+  var SCROLL_BUTTON_THRESHOLD = 120;
+  var COPY_FEEDBACK_MS = 2000;
+  var TOAST_DURATION_MS = 3200;
+
+  /* Обмеження для прикріплених файлів. Зберігаємо їх в історії, тому стежимо за обсягом пам’яті. */
+  var MAX_ATTACHMENTS = 4;
+  var MAX_IMAGE_BYTES = 15 * 1024 * 1024;
+  var IMAGE_MAX_SIDE = 1536;
+  var IMAGE_TARGET_CHARS = 450000;
+  var MAX_PDF_BYTES = 1024 * 1024;
+  var MAX_TEXT_FILE_BYTES = 400 * 1024;
+  var MAX_TEXT_CHARS = 100000;
+  var MAX_STORED_DATAURL = 1600000;
+  var ATTACHMENT_STORE_LIMIT = 2000000;
+  var MAX_SOURCES = 12;
+  var MAX_GROQ_IMAGES = 3;
+
+  var DEFAULT_SYSTEM_PROMPT = 'Ти — доброзичливий і розумний помічник. Відповідай українською мовою, якщо користувач не попросить іншу. Пиши чітко, природно й по суті.';
+
+  var PROVIDERS = {
+    gemini: {
+      id: 'gemini',
+      label: 'Google Gemini',
+      defaultModel: 'gemini-helium',
+      defaultBaseUrl: '',
+      keyPlaceholder: 'AIza…',
+      modelPlaceholder: 'gemini-helium',
+      modelHelp: 'Приклади: gemini-helium, gemini-4-hydrogen, gemini-3.8-flash, gemini-3.5-flash-lite.',
+      keyLink: 'https://aistudio.google.com/api-keys',
+      keyLinkLabel: 'Отримати ключ у Google AI Studio',
+      webSearchHelp: 'Gemini використовує Google Search і додає посилання на джерела. На Gemini 3 і новіших моделях діє 5 000 безкоштовних пошуків на місяць, далі — $14 за 1 000 запитів.'
+    },
+    openai: {
+      id: 'openai',
+      label: 'OpenRouter',
+      defaultModel: 'openrouter/free',
+      defaultBaseUrl: 'https://openrouter.ai/api/v1',
+      keyPlaceholder: 'sk-or-v1-…',
+      modelPlaceholder: 'openrouter/free',
+      modelHelp: 'Приклади: openrouter/free, z-ai/glm-5.3:free, google/gemma-4-31b-it:free.',
+      keyLink: 'https://openrouter.ai/keys',
+      keyLinkLabel: 'Отримати ключ на OpenRouter',
+      baseUrlHelp: 'Базова адреса для OpenRouter: https://openrouter.ai/api/v1. Можна вказати й повну адресу до /chat/completions.',
+      webSearchHelp: 'OpenRouter сам вирішує, коли шукати в мережі, і додає посилання на джерела. Пошук зазвичай коштує близько $0,007 за запит (Exa), навіть із безкоштовними моделями. Для сторонніх OpenAI-сумісних адрес пошук може бути недоступний.'
+    },
+    groq: {
+      id: 'groq',
+      label: 'Groq',
+      defaultModel: 'openai/gpt-oss-120b',
+      defaultBaseUrl: 'https://api.groq.com/openai/v1',
+      keyPlaceholder: 'gsk_…',
+      modelPlaceholder: 'openai/gpt-oss-120b',
+      modelHelp: 'Приклади: openai/gpt-oss-120b, openai/gpt-oss-20b, qwen/qwen3.8-27b, llama-3.3-70b-versatile. Зображення приймають qwen/qwen3.8-27b і meta-models/muse-spark-open (до 3 на запит).',
+      keyLink: 'https://console.groq.com/keys',
+      keyLinkLabel: 'Отримати ключ у Groq Console',
+      baseUrlHelp: 'Базова адреса для Groq: https://api.groq.com/openai/v1. Можна вказати й повну адресу до /chat/completions.',
+      webSearchHelp: 'Groq шукає в інтернеті через вбудований browser_search на моделях GPT-OSS (openai/gpt-oss-120b, openai/gpt-oss-20b, openai/gpt-oss-safeguard-20b) і додає посилання на джерела. На інших моделях пошук не працює, тож відповідь прийде без нього.'
+    }
+  };
+
+  var PROVIDER_KEYS = ['gemini', 'openai', 'groq'];
+
+  var DEFAULT_SETTINGS = {
+    version: 1,
+    provider: 'gemini',
+    fontSize: 18,
+    systemPrompt: DEFAULT_SYSTEM_PROMPT,
+    webSearch: true,
+    profiles: {
+      gemini: {
+        apiKey: '',
+        model: 'gemini-helium'
+      },
+      openai: {
+        apiKey: '',
+        model: 'openrouter/free',
+        baseUrl: 'https://openrouter.ai/api/v1'
+      },
+      groq: {
+        apiKey: '',
+        model: 'openai/gpt-oss-120b',
+        baseUrl: 'https://api.groq.com/openai/v1'
+      }
+    }
+  };
+
+  var INCOMPLETE_REPLY_ERROR = {
+    title: 'Відповідь не завершилася',
+    message: 'Ми не отримали відповідь на останнє повідомлення. Натисніть «Повторити», щоб спробувати ще раз.'
+  };
+
+  /* ============================================================
+     SVG-іконки
+     ============================================================ */
+
+  var ICON_PATHS = {
+    volume: '<path d="M4 9.5v5h3.5l4.5 3.8V5.7L7.5 9.5H4Z"/><path d="M15.5 9a4.3 4.3 0 0 1 0 6M18.2 6.5a8 8 0 0 1 0 11"/>',
+    stop: '<rect x="6.5" y="6.5" width="11" height="11" rx="2" fill="currentColor" stroke="none"/>',
+    copy: '<rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5.5 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v.5"/>',
+    check: '<path d="m5 12.5 4.5 4.5L19 7.5"/>',
+    refresh: '<path d="M20 11a8 8 0 0 0-14.7-4M4 5v4h4M4 13a8 8 0 0 0 14.7 4M20 19v-4h-4"/>',
+    alert: '<circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5h.01"/>',
+    info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.5h.01"/>',
+    checkCircle: '<circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.7 2.7 5.3-5.5"/>',
+    eye: '<path d="M2.5 12s3.6-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.6 6.5-9.5 6.5S2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.8"/>',
+    eyeOff: '<path d="M4 4l16 16M9.9 5.7A10.9 10.9 0 0 1 12 5.5c5.9 0 9.5 6.5 9.5 6.5a17 17 0 0 1-3.2 3.9M6.3 7.7A17 17 0 0 0 2.5 12s3.6 6.5 9.5 6.5c1.1 0 2.1-.2 3-.5"/><path d="M9.9 10a2.9 2.9 0 0 0 4.1 4.1"/>',
+    paperclip: '<path d="M20.6 11.2 11.4 20.4a5.4 5.4 0 0 1-7.6-7.6l8.6-8.6a3.6 3.6 0 0 1 5.1 5.1l-8.5 8.5a1.8 1.8 0 0 1-2.6-2.6l7.6-7.6"/>',
+    close: '<path d="M6 6l12 12M18 6 6 18"/>',
+    file: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5"/>',
+    fileText: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5M8.5 13h7M8.5 16.5h7M8.5 9.5h2"/>',
+    image: '<rect x="3.5" y="4.5" width="17" height="15" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="m20.5 15.5-4.2-4.2L6 19.5"/>',
+    globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.9 5.6 3.9 9s-1.3 6.4-3.9 9c-2.6-2.6-3.9-5.6-3.9-9S9.4 5.6 12 3Z"/>'
+  };
+
+  var AVATAR_SVG = '<svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><rect width="40" height="40" rx="12.5" fill="#1B5B49"/><rect x="8.5" y="11.5" width="23" height="16.5" rx="5.5" fill="#FBF6EA"/><path d="M14.5 27.2v6.2l6.9-6.2z" fill="#FBF6EA"/><circle cx="14.8" cy="19.7" r="1.9" fill="#CC8D35"/><circle cx="20" cy="19.7" r="1.9" fill="#1B5B49"/><circle cx="25.2" cy="19.7" r="1.9" fill="#1B5B49"/></svg>';
+
+  function icon(name) {
+    return '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + (ICON_PATHS[name] || '') + '</svg>';
+  }
+
+  /* ============================================================
+     Стан застосунку та DOM
+     ============================================================ */
+
+  var state = {
+    settings: null,
+    messages: [],
+    pending: false,
+    controller: null,
+    requestSeq: 0,
+    error: null,
+    speakingId: null,
+    utterance: null,
+    composing: false,
+    modal: null,
+    storageReadFailed: false,
+    copyTimers: {},
+    attachments: [],
+    attachmentsBusy: 0,
+    attachEpoch: 0
+  };
+
+  var els = {};
+  var settingsDraft = null;
+  var draftProvider = 'gemini';
+  var draftFontSize = 18;
+  var toastTimer = null;
+  var toastCleanupTimer = null;
+
+  function byId(id) {
+    return document.getElementById(id);
+  }
+
+  function cacheElements() {
+    var ids = [
+      'app', 'topbar', 'clearChatBtn', 'openSettingsBtn', 'chatWrap', 'chat', 'chatInner',
+      'emptyState', 'emptyLead', 'setupCta', 'messageList', 'errorSlot', 'typingSlot',
+      'scrollBottomBtn', 'composer', 'composerForm', 'composerBox', 'messageInput', 'sendBtn',
+      'attachBtn', 'fileInput', 'attachTray', 'attachList',
+      'toastRegion', 'srLive', 'settingsLayer', 'settingsBackdrop', 'settingsSheet',
+      'settingsCloseBtn', 'settingsForm', 'settingsScroll', 'settingsCancelBtn', 'settingsSaveBtn',
+      'settingsKey', 'toggleKeyBtn', 'keyHelp', 'keyError', 'settingsModel', 'modelHelp',
+      'modelError', 'baseUrlField', 'settingsBaseUrl', 'baseUrlHelp', 'baseUrlError',
+      'webSearchToggle', 'webSearchDesc', 'webSearchHelp', 'settingsPrompt',
+      'fontMinusBtn', 'fontPlusBtn', 'fontValue', 'fontPreview', 'clearLayer', 'clearBackdrop',
+      'clearCard', 'clearCancelBtn', 'clearConfirmBtn'
+    ];
+    for (var i = 0; i < ids.length; i++) els[ids[i]] = byId(ids[i]);
+    els.providerInputs = Array.prototype.slice.call(document.querySelectorAll('input[name="provider"]'));
+    els.providerOptions = Array.prototype.slice.call(document.querySelectorAll('[data-provider-option]'));
+  }
+
+  /* ============================================================
+     Допоміжні функції
+     ============================================================ */
+
+  function uid() {
+    return 'm' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+  }
+
+  function escapeHtml(value) {
+    return String(value == null ? '' : value)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function clone(value) {
+    return JSON.parse(JSON.stringify(value));
+  }
+
+  function clampFontSize(value) {
+    var n = Math.round(Number(value));
+    if (!isFinite(n)) return 18;
+    return Math.min(FONT_MAX, Math.max(FONT_MIN, n));
+  }
+
+  function prefersReducedMotion() {
+    try {
+      return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function activeProfile() {
+    return state.settings.profiles[state.settings.provider];
+  }
+
+  function isProviderId(value) {
+    return value === 'gemini' || value === 'openai' || value === 'groq';
+  }
+
+  function providerUsesBaseUrl(providerId) {
+    var provider = PROVIDERS[providerId];
+    return !!(provider && provider.defaultBaseUrl);
+  }
+
+  /* Groq шукає в інтернеті лише на моделях GPT-OSS із вбудованим browser_search. */
+  function groqModelSupportsSearch(model) {
+    var id = String(model == null ? '' : model).trim().toLowerCase();
+    return id === 'openai/gpt-oss-20b' || id === 'openai/gpt-oss-120b' || id === 'openai/gpt-oss-safeguard-20b';
+  }
+
+  /* Groq приймає зображення лише на мультимодальних моделях (Qwen 3.8 27B, Muse Spark). */
+  function groqModelSupportsImages(model) {
+    var id = String(model == null ? '' : model).trim().toLowerCase();
+    if (!id) return false;
+    if (/^qwen\/qwen3\.8-27b(?:$|[-:])/.test(id)) return true;
+    if (/^meta-models\/muse-spark-open(?:$|[-:])/.test(id)) return true;
+    return /(?:^|[-_/])(?:vision|llava|vl|omni)(?:$|[-_:])/.test(id);
+  }
+
+  function normalizeGroqModel(settings) {
+    var profiles = settings && settings.profiles ? settings.profiles : null;
+    var profile = profiles && profiles.groq ? profiles.groq : null;
+    var model = profile ? String(profile.model == null ? '' : profile.model).trim() : '';
+    return model || PROVIDERS.groq.defaultModel;
+  }
+
+  function countAttachmentsOfKind(list, kind) {
+    var total = 0;
+    if (!Array.isArray(list)) return 0;
+    for (var i = 0; i < list.length; i++) {
+      if (list[i] && list[i].kind === kind) total += 1;
+    }
+    return total;
+  }
+
+  /* Повертає зрозумілу причину, чому Groq не візьме такий файл, або порожній рядок. */
+  function groqAttachmentBlockReason(model, kind, imageCount) {
+    if (kind === 'pdf') {
+      return 'Groq не підтримує PDF у чаті. Приберіть PDF або виберіть Gemini чи OpenRouter.';
+    }
+    if (kind === 'image') {
+      if (!groqModelSupportsImages(model)) {
+        var shown = String(model == null ? '' : model).trim() || PROVIDERS.groq.defaultModel;
+        return 'Модель Groq «' + shown + '» не приймає зображення. Приберіть зображення або виберіть qwen/qwen3.8-27b чи інший сервіс.';
+      }
+      if (imageCount > MAX_GROQ_IMAGES) {
+        return 'Groq приймає не більше ' + MAX_GROQ_IMAGES + ' зображень на запит. Приберіть зайві зображення.';
+      }
+    }
+    return '';
+  }
+
+  /* Перевіряє вкладення чернетки перед надсиланням для активного сервісу. */
+  function attachmentsDraftBlockReason(settings, attachments) {
+    if (!settings || settings.provider !== 'groq') return '';
+    var model = normalizeGroqModel(settings);
+    var images = countAttachmentsOfKind(attachments, 'image');
+    for (var i = 0; i < attachments.length; i++) {
+      var reason = groqAttachmentBlockReason(model, attachments[i] && attachments[i].kind, images);
+      if (reason) return reason;
+    }
+    return '';
+  }
+
+  function hasActiveKey() {
+    var profile = activeProfile();
+    return !!(profile && typeof profile.apiKey === 'string' && profile.apiKey.trim());
+  }
+
+  function findMessage(id) {
+    for (var i = 0; i < state.messages.length; i++) {
+      if (state.messages[i].id === id) return state.messages[i];
+    }
+    return null;
+  }
+
+  function findMessageArticle(id) {
+    var items = els.messageList.querySelectorAll('.msg');
+    for (var i = 0; i < items.length; i++) {
+      if (items[i].dataset.id === id) return items[i];
+    }
+    return null;
+  }
+
+  /* ============================================================
+     Збереження в localStorage (з перехопленням помилок)
+     ============================================================ */
+
+  function readStorage(key) {
+    var raw;
+    try {
+      raw = window.localStorage.getItem(key);
+    } catch (e) {
+      state.storageReadFailed = true;
+      return null;
+    }
+    if (raw == null) return null;
+    try {
+      return JSON.parse(raw);
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function writeStorage(key, value) {
+    try {
+      window.localStorage.setItem(key, JSON.stringify(value));
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function baseUrlExample(exampleBaseUrl) {
+    return exampleBaseUrl || PROVIDERS.openai.defaultBaseUrl;
+  }
+
+  function normalizeBaseUrl(raw, exampleBaseUrl) {
+    var example = baseUrlExample(exampleBaseUrl);
+    var value = String(raw == null ? '' : raw).trim();
+    if (!value) return { ok: false, error: 'Вкажіть базову адресу (Base URL).' };
+    if (!/^[a-zA-Z][a-zA-Z0-9+.-]*:\/\//.test(value)) value = 'https://' + value;
+    var url;
+    try {
+      url = new URL(value);
+    } catch (e) {
+      return { ok: false, error: 'Вкажіть коректну базову адресу, наприклад ' + example + '.' };
+    }
+    if (url.protocol !== 'http:' && url.protocol !== 'https:') {
+      return { ok: false, error: 'Базова адреса має починатися з http:// або https://.' };
+    }
+    if (!url.hostname) {
+      return { ok: false, error: 'Вкажіть коректну базову адресу, наприклад ' + example + '.' };
+    }
+    if (url.username || url.password) {
+      return { ok: false, error: 'Приберіть логін і пароль з базової адреси.' };
+    }
+    if (url.search || url.hash) {
+      return { ok: false, error: 'Приберіть параметри та якір із базової адреси.' };
+    }
+    var path = url.pathname.replace(/\/+$/, '');
+    path = path.replace(/\/chat\/completions$/i, '').replace(/\/+$/, '');
+    url.pathname = path || '/';
+    var out = url.toString().replace(/\/+$/, '');
+    return { ok: true, value: out };
+  }
+
+  function normalizeSettings(raw) {
+    var base = clone(DEFAULT_SETTINGS);
+    if (!raw || typeof raw !== 'object') return base;
+
+    if (isProviderId(raw.provider)) base.provider = raw.provider;
+    base.fontSize = clampFontSize(raw.fontSize);
+    if (typeof raw.systemPrompt === 'string') base.systemPrompt = raw.systemPrompt;
+    /* Старіші збережені налаштування без цього поля отримують пошук увімкненим. */
+    if (typeof raw.webSearch === 'boolean') base.webSearch = raw.webSearch;
+
+    var profiles = raw.profiles && typeof raw.profiles === 'object' ? raw.profiles : {};
+    for (var k = 0; k < PROVIDER_KEYS.length; k++) {
+      var key = PROVIDER_KEYS[k];
+      var src = profiles[key] && typeof profiles[key] === 'object' ? profiles[key] : {};
+      var dst = base.profiles[key];
+
+      if (typeof src.apiKey === 'string') dst.apiKey = src.apiKey.trim();
+      if (typeof src.model === 'string') {
+        var model = src.model.trim();
+        if (key === 'gemini') model = model.replace(/^models\//i, '');
+        dst.model = model;
+      }
+      if (!dst.model) dst.model = PROVIDERS[key].defaultModel;
+
+      if (providerUsesBaseUrl(key)) {
+        if (typeof src.baseUrl === 'string' && src.baseUrl.trim()) {
+          var normalized = normalizeBaseUrl(src.baseUrl, PROVIDERS[key].defaultBaseUrl);
+          if (normalized.ok) dst.baseUrl = normalized.value;
+        }
+      }
+    }
+
+    return base;
+  }
+
+  function cleanFileName(raw) {
+    var name = String(raw == null ? '' : raw).replace(/[\u0000-\u001f\u007f]+/g, ' ').replace(/\s+/g, ' ').trim();
+    if (!name) name = 'файл';
+    if (name.length > 120) {
+      var dot = name.lastIndexOf('.');
+      var ext = dot > 0 && name.length - dot <= 12 ? name.slice(dot) : '';
+      name = name.slice(0, 120 - ext.length) + ext;
+    }
+    return name;
+  }
+
+  function hostOfUrl(url) {
+    try {
+      return new URL(url).hostname.replace(/^www\./i, '');
+    } catch (e) {
+      return '';
+    }
+  }
+
+  function cleanSourceTitle(raw, url) {
+    var title = String(raw == null ? '' : raw).replace(/\s+/g, ' ').trim();
+    if (!title) title = hostOfUrl(url) || 'Джерело';
+    if (title.length > 140) title = title.slice(0, 137).replace(/\s+\S*$/, '') + '…';
+    return title;
+  }
+
+  function sanitizeSources(raw) {
+    if (!Array.isArray(raw)) return [];
+    var out = [];
+    var seen = {};
+    for (var i = 0; i < raw.length && out.length < MAX_SOURCES; i++) {
+      var item = raw[i];
+      if (!item || typeof item !== 'object') continue;
+      var url = safeHref(item.url);
+      if (!url || seen[url]) continue;
+      seen[url] = true;
+      out.push({ title: cleanSourceTitle(item.title, url), url: url });
+    }
+    return out;
+  }
+
+  /* Перевіряє та очищає один прикріплений файл (використовується і для чернетки, і для історії). */
+  function sanitizeAttachment(raw) {
+    if (!raw || typeof raw !== 'object') return null;
+    var name = cleanFileName(raw.name);
+    var kind = raw.kind;
+    var size = Math.max(0, Math.round(Number(raw.size) || 0));
+    var id = typeof raw.id === 'string' && raw.id ? raw.id : uid();
+
+    if (kind === 'image' || kind === 'pdf') {
+      var dataUrl = typeof raw.dataUrl === 'string' ? raw.dataUrl : '';
+      var prefix = kind === 'image'
+        ? /^data:image\/(png|jpeg|webp);base64,/.exec(dataUrl)
+        : /^data:application\/pdf;base64,/.exec(dataUrl);
+      if (!prefix || dataUrl.length > MAX_STORED_DATAURL) return null;
+      if (dataUrl.length <= prefix[0].length + 8) return null;
+      var mime = kind === 'image' ? 'image/' + prefix[1] : 'application/pdf';
+      return { id: id, kind: kind, name: name, mime: mime, size: size, dataUrl: dataUrl };
+    }
+
+    if (kind === 'text') {
+      var text = typeof raw.text === 'string' ? raw.text.replace(/\r\n?/g, '\n') : '';
+      if (!text.trim() || text.length > MAX_TEXT_CHARS || text.indexOf('\u0000') !== -1) return null;
+      return { id: id, kind: 'text', name: name, mime: 'text/plain', size: size, text: text };
+    }
+
+    return null;
+  }
+
+  function sanitizeAttachments(raw) {
+    if (!Array.isArray(raw)) return [];
+    var out = [];
+    for (var i = 0; i < raw.length && out.length < MAX_ATTACHMENTS; i++) {
+      var item = sanitizeAttachment(raw[i]);
+      if (item) out.push(item);
+    }
+    return out;
+  }
+
+  function attachmentPayloadChars(att) {
+    if (!att) return 0;
+    if (typeof att.dataUrl === 'string') return att.dataUrl.length;
+    if (typeof att.text === 'string') return att.text.length;
+    return 0;
+  }
+
+  function sumAttachmentChars(attachments) {
+    var total = 0;
+    if (!Array.isArray(attachments)) return 0;
+    for (var i = 0; i < attachments.length; i++) total += attachmentPayloadChars(attachments[i]);
+    return total;
+  }
+
+  function usedAttachmentChars() {
+    var total = 0;
+    for (var i = 0; i < state.messages.length; i++) {
+      var msg = state.messages[i];
+      if (msg && Array.isArray(msg.attachments)) total += sumAttachmentChars(msg.attachments);
+    }
+    return total;
+  }
+
+  function normalizeMessages(raw) {
+    if (!Array.isArray(raw)) return [];
+    var out = [];
+    var storedChars = 0;
+    for (var i = 0; i < raw.length; i++) {
+      var item = raw[i];
+      if (!item || typeof item !== 'object') continue;
+      if (item.role !== 'user' && item.role !== 'assistant') continue;
+      var text = typeof item.text === 'string' ? item.text : '';
+      var id = typeof item.id === 'string' && item.id ? item.id : uid();
+
+      if (item.role === 'user') {
+        var cleanAtts = sanitizeAttachments(item.attachments);
+        var kept = [];
+        for (var j = 0; j < cleanAtts.length; j++) {
+          var cost = attachmentPayloadChars(cleanAtts[j]);
+          if (storedChars + cost > ATTACHMENT_STORE_LIMIT) continue;
+          storedChars += cost;
+          kept.push(cleanAtts[j]);
+        }
+        if (!text.trim() && !kept.length) continue;
+        var userMsg = { id: id, role: 'user', text: text };
+        if (kept.length) userMsg.attachments = kept;
+        out.push(userMsg);
+      } else {
+        if (!text.trim()) continue;
+        var assistantMsg = { id: id, role: 'assistant', text: text };
+        var sources = sanitizeSources(item.sources);
+        if (sources.length) assistantMsg.sources = sources;
+        out.push(assistantMsg);
+      }
+    }
+    return out;
+  }
+
+  /* ============================================================
+     Markdown-рендерер (безпечний, без зовнішніх бібліотек)
+     ============================================================ */
+
+  var INLINE_RE = /`([^`\n]+)`|\[([^\]\n]+)\]\(([^)\s]+)\)|\*\*\*([^\n]+?)\*\*\*|\*\*([\s\S]+?)\*\*|\*([^*\n]+)\*|~~([^~\n]+)~~/g;
+
+  function safeHref(raw) {
+    var value = String(raw == null ? '' : raw).trim();
+    if (!value) return '';
+    value = value.replace(/[\u0000-\u001F\u007F]+/g, '');
+    if (value.indexOf('//') === 0) value = 'https:' + value;
+    if (!/^(https?:\/\/|mailto:|tel:)/i.test(value)) return '';
+    try {
+      var parsed = new URL(value);
+      if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:' && parsed.protocol !== 'mailto:' && parsed.protocol !== 'tel:') return '';
+    } catch (e) {
+      return '';
+    }
+    return value;
+  }
+
+  function renderInline(text) {
+    var source = String(text == null ? '' : text);
+    var out = '';
+    var last = 0;
+    var match;
+    /* Локальна копія регексу: вкладені виклики renderInline не мають скидати спільний lastIndex. */
+    var re = new RegExp(INLINE_RE.source, 'g');
+    while ((match = re.exec(source)) !== null) {
+      out += escapeHtml(source.slice(last, match.index));
+      if (match[1] !== undefined) {
+        out += '<code>' + escapeHtml(match[1]) + '</code>';
+      } else if (match[2] !== undefined) {
+        var href = safeHref(match[3]);
+        if (href) {
+          out += '<a href="' + escapeHtml(href) + '" target="_blank" rel="noopener noreferrer">' + renderInline(match[2]) + '</a>';
+        } else {
+          out += escapeHtml(match[0]);
+        }
+      } else if (match[4] !== undefined) {
+        out += '<strong><em>' + renderInline(match[4]) + '</em></strong>';
+      } else if (match[5] !== undefined) {
+        out += '<strong>' + renderInline(match[5]) + '</strong>';
+      } else if (match[6] !== undefined) {
+        out += '<em>' + renderInline(match[6]) + '</em>';
+      } else if (match[7] !== undefined) {
+        out += '<del>' + renderInline(match[7]) + '</del>';
+      }
+      last = re.lastIndex;
+    }
+    out += escapeHtml(source.slice(last));
+    return out;
+  }
+
+  function isFenceLine(line) {
+    return /^\s{0,3}```/.test(line);
+  }
+
+  function isHeadingLine(line) {
+    return /^\s{0,3}#{1,6}\s+/.test(line);
+  }
+
+  function isHrLine(line) {
+    return /^\s{0,3}([-*_])(?:\s*\1){2,}\s*$/.test(line);
+  }
+
+  function isUlLine(line) {
+    return /^\s{0,3}[-*+]\s+/.test(line);
+  }
+
+  function isOlLine(line) {
+    return /^\s{0,3}\d+[.)]\s+/.test(line);
+  }
+
+  function isQuoteLine(line) {
+    return /^\s{0,3}>\s?/.test(line);
+  }
+
+  function startsBlock(line) {
+    return isFenceLine(line) || isHeadingLine(line) || isHrLine(line) || isUlLine(line) || isOlLine(line) || isQuoteLine(line);
+  }
+
+  function renderMarkdown(source) {
+    var text = String(source == null ? '' : source).replace(/\r\n?/g, '\n').replace(/\u0000/g, '');
+    var lines = text.split('\n');
+    var out = [];
+    var i = 0;
+    var n = lines.length;
+
+    while (i < n) {
+      var line = lines[i];
+
+      if (!line.trim()) { i++; continue; }
+
+      if (isFenceLine(line)) {
+        var codeLines = [];
+        i++;
+        while (i < n && !/^\s{0,3}```\s*$/.test(lines[i])) {
+          codeLines.push(lines[i]);
+          i++;
+        }
+        if (i < n) i++;
+        out.push('<pre><code>' + escapeHtml(codeLines.join('\n')) + '</code></pre>');
+        continue;
+      }
+
+      var heading = line.match(/^\s{0,3}#{1,6}\s+(.+?)\s*#*\s*$/);
+      if (heading) {
+        out.push('<div class="md-h">' + renderInline(heading[1]) + '</div>');
+        i++;
+        continue;
+      }
+
+      if (isHrLine(line)) {
+        out.push('<hr>');
+        i++;
+        continue;
+      }
+
+      if (isQuoteLine(line)) {
+        var quoteLines = [];
+        while (i < n && isQuoteLine(lines[i])) {
+          quoteLines.push(lines[i].replace(/^\s{0,3}>\s?/, ''));
+          i++;
+        }
+        out.push('<blockquote>' + renderMarkdown(quoteLines.join('\n')) + '</blockquote>');
+        continue;
+      }
+
+      if (isUlLine(line)) {
+        var ulItems = [];
+        while (i < n) {
+          var ulMatch = lines[i].match(/^\s{0,3}[-*+]\s+(.+)$/);
+          if (!ulMatch) break;
+          ulItems.push('<li>' + renderInline(ulMatch[1]) + '</li>');
+          i++;
+        }
+        out.push('<ul>' + ulItems.join('') + '</ul>');
+        continue;
+      }
+
+      if (isOlLine(line)) {
+        var olItems = [];
+        while (i < n) {
+          var olMatch = lines[i].match(/^\s{0,3}\d+[.)]\s+(.+)$/);
+          if (!olMatch) break;
+          olItems.push('<li>' + renderInline(olMatch[1]) + '</li>');
+          i++;
+        }
+        out.push('<ol>' + olItems.join('') + '</ol>');
+        continue;
+      }
+
+      var paraLines = [];
+      while (i < n && lines[i].trim() && (paraLines.length === 0 || !startsBlock(lines[i]))) {
+        paraLines.push(renderInline(lines[i]));
+        i++;
+      }
+      out.push('<p>' + paraLines.join('<br>') + '</p>');
+    }
+
+    return out.join('');
+  }
+
+  function markdownToPlainText(text) {
+    var holder = document.createElement('div');
+    var html = renderMarkdown(text)
+      .replace(/<\/(p|li|div|pre|blockquote|h[1-6])>/gi, '$& ')
+      .replace(/<br\s*\/?>/gi, ' ');
+    holder.innerHTML = html;
+    return String(holder.textContent || '').replace(/\s+/g, ' ').trim();
+  }
+/* ============================================================
+     Відображення повідомлень, помилок і станів
+     ============================================================ */
+
+  function applyFontSize(size) {
+    document.documentElement.style.setProperty('--chat-font', clampFontSize(size) + 'px');
+  }
+
+  function refreshSpeechButtons() {
+    var buttons = els.messageList.querySelectorAll('[data-action="speak"]');
+    for (var i = 0; i < buttons.length; i++) {
+      var btn = buttons[i];
+      var article = btn.closest ? btn.closest('.msg') : null;
+      var id = article ? article.dataset.id : '';
+      var active = !!id && state.speakingId === id;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      btn.setAttribute('aria-label', active ? 'Зупинити озвучення' : 'Озвучити відповідь');
+      btn.innerHTML = icon(active ? 'stop' : 'volume') + '<span class="action-label">' + (active ? 'Зупинити' : 'Озвучити') + '</span>';
+    }
+  }
+
+  function setCopyButtonState(id, copied) {
+    var article = findMessageArticle(id);
+    if (!article) return;
+    var btn = article.querySelector('[data-action="copy"]');
+    if (!btn) return;
+    btn.classList.toggle('is-done', copied);
+    btn.setAttribute('aria-label', copied ? 'Скопійовано' : 'Скопіювати відповідь');
+    btn.innerHTML = icon(copied ? 'check' : 'copy') + '<span class="action-label">' + (copied ? 'Скопійовано' : 'Скопіювати') + '</span>';
+  }
+
+  function formatFileSize(bytes) {
+    var n = Number(bytes) || 0;
+    if (n < 1024) return Math.round(n) + ' Б';
+    if (n < 1024 * 1024) {
+      var kb = n / 1024;
+      return (kb >= 10 ? String(Math.round(kb)) : String(Math.round(kb * 10) / 10)).replace('.', ',') + ' КБ';
+    }
+    var mb = n / (1024 * 1024);
+    return String(Math.round(mb * 10) / 10).replace('.', ',') + ' МБ';
+  }
+
+  function attachmentKindLabel(att) {
+    if (att.kind === 'image') return 'Зображення';
+    if (att.kind === 'pdf') return 'PDF';
+    return 'Текст';
+  }
+
+  function attachmentMeta(att) {
+    return attachmentKindLabel(att) + ' · ' + formatFileSize(att.size);
+  }
+
+  function attachmentIconName(att) {
+    if (att.kind === 'image') return 'image';
+    if (att.kind === 'text') return 'fileText';
+    return 'file';
+  }
+
+  function buildSourcesElement(sources) {
+    var box = document.createElement('div');
+    box.className = 'msg-sources';
+    var title = document.createElement('div');
+    title.className = 'sources-title';
+    title.innerHTML = icon('globe');
+    var titleText = document.createElement('span');
+    titleText.textContent = 'Джерела';
+    title.appendChild(titleText);
+    box.appendChild(title);
+
+    var list = document.createElement('ol');
+    list.className = 'sources-list';
+    for (var i = 0; i < sources.length; i++) {
+      var src = sources[i];
+      var href = safeHref(src.url);
+      if (!href) continue;
+      var li = document.createElement('li');
+      var a = document.createElement('a');
+      a.className = 'source-link';
+      a.href = href;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+
+      var host = hostOfUrl(href);
+      var titleText = src.title || host || 'Джерело';
+      /* Для Gemini посилання ведуть через редирект Google, а title містить сайт-джерело. */
+      if (host && /(^|\.)vertexaisearch\.cloud\.google\.com$/i.test(host)) host = '';
+      if (host && titleText.toLowerCase().indexOf(host.toLowerCase()) !== -1) host = '';
+
+      var num = document.createElement('span');
+      num.className = 'source-num';
+      num.textContent = String(list.children.length + 1);
+
+      var body = document.createElement('span');
+      body.className = 'source-body';
+      var name = document.createElement('span');
+      name.className = 'source-title';
+      name.textContent = titleText;
+      body.appendChild(name);
+      if (host) {
+        var hostEl = document.createElement('span');
+        hostEl.className = 'source-host';
+        hostEl.textContent = host;
+        body.appendChild(hostEl);
+      }
+      a.appendChild(num);
+      a.appendChild(body);
+      li.appendChild(a);
+      list.appendChild(li);
+    }
+    if (!list.children.length) return null;
+    box.appendChild(list);
+    return box;
+  }
+
+  function buildUserAttachments(attachments) {
+    var wrap = document.createElement('div');
+    wrap.className = 'msg-attachments';
+    for (var i = 0; i < attachments.length; i++) {
+      var att = attachments[i];
+      if (att.kind === 'image' && typeof att.dataUrl === 'string') {
+        var figure = document.createElement('div');
+        figure.className = 'msg-att msg-att--image';
+        var img = document.createElement('img');
+        img.src = att.dataUrl;
+        img.alt = 'Зображення: ' + att.name;
+        img.loading = 'lazy';
+        figure.appendChild(img);
+        wrap.appendChild(figure);
+      } else {
+        var chip = document.createElement('div');
+        chip.className = 'msg-att msg-att--file';
+        var iconEl = document.createElement('span');
+        iconEl.className = 'msg-att-icon';
+        iconEl.setAttribute('aria-hidden', 'true');
+        iconEl.innerHTML = icon(att.kind === 'pdf' ? 'file' : 'fileText');
+        var textBox = document.createElement('span');
+        textBox.className = 'msg-att-text';
+        var nm = document.createElement('span');
+        nm.className = 'msg-att-name';
+        nm.textContent = att.name;
+        var meta = document.createElement('span');
+        meta.className = 'msg-att-meta';
+        meta.textContent = attachmentMeta(att);
+        textBox.appendChild(nm);
+        textBox.appendChild(meta);
+        chip.appendChild(iconEl);
+        chip.appendChild(textBox);
+        wrap.appendChild(chip);
+      }
+    }
+    return wrap;
+  }
+
+  function renderAttachTray() {
+    if (!els.attachList || !els.attachTray) return;
+    els.attachList.innerHTML = '';
+    var atts = state.attachments;
+    for (var i = 0; i < atts.length; i++) {
+      var att = atts[i];
+      var li = document.createElement('li');
+      li.className = 'attach-chip';
+
+      var thumb = document.createElement('span');
+      thumb.className = 'attach-thumb' + (att.kind === 'image' ? ' attach-thumb--image' : '');
+      if (att.kind === 'image' && att.dataUrl) {
+        var img = document.createElement('img');
+        img.src = att.dataUrl;
+        img.alt = '';
+        img.setAttribute('aria-hidden', 'true');
+        thumb.appendChild(img);
+      } else {
+        thumb.setAttribute('aria-hidden', 'true');
+        thumb.innerHTML = icon(attachmentIconName(att));
+      }
+
+      var info = document.createElement('span');
+      info.className = 'attach-info';
+      var nm = document.createElement('span');
+      nm.className = 'attach-name';
+      nm.textContent = att.name;
+      nm.title = att.name;
+      var meta = document.createElement('span');
+      meta.className = 'attach-meta';
+      meta.textContent = attachmentMeta(att);
+      info.appendChild(nm);
+      info.appendChild(meta);
+
+      var remove = document.createElement('button');
+      remove.type = 'button';
+      remove.className = 'attach-remove';
+      remove.setAttribute('data-attach-remove', att.id);
+      remove.setAttribute('aria-label', 'Прибрати файл «' + att.name + '»');
+      remove.innerHTML = icon('close');
+
+      li.appendChild(thumb);
+      li.appendChild(info);
+      li.appendChild(remove);
+      els.attachList.appendChild(li);
+    }
+    els.attachTray.hidden = atts.length === 0;
+  }
+
+  function renderMessages() {
+    els.messageList.innerHTML = '';
+    var fragment = document.createDocumentFragment();
+
+    for (var i = 0; i < state.messages.length; i++) {
+      var msg = state.messages[i];
+      var article = document.createElement('article');
+      article.className = 'msg msg--' + msg.role;
+      article.dataset.id = msg.id;
+
+      if (msg.role === 'user') {
+        article.setAttribute('aria-label', 'Ваше повідомлення');
+        var userBubble = document.createElement('div');
+        userBubble.className = 'msg-bubble';
+        var userAtts = Array.isArray(msg.attachments) ? msg.attachments : [];
+        if (userAtts.length) userBubble.appendChild(buildUserAttachments(userAtts));
+        if (msg.text) {
+          var userText = document.createElement('div');
+          userText.className = 'msg-text';
+          userText.textContent = msg.text;
+          userBubble.appendChild(userText);
+        }
+        article.appendChild(userBubble);
+      } else {
+        article.setAttribute('aria-label', 'Відповідь Співрозмовника');
+        var avatar = document.createElement('span');
+        avatar.className = 'msg-avatar';
+        avatar.setAttribute('aria-hidden', 'true');
+        avatar.innerHTML = AVATAR_SVG;
+
+        var col = document.createElement('div');
+        col.className = 'msg-col';
+        var bubble = document.createElement('div');
+        bubble.className = 'msg-bubble';
+        var text = document.createElement('div');
+        text.className = 'msg-text';
+        text.innerHTML = renderMarkdown(msg.text);
+        bubble.appendChild(text);
+        if (Array.isArray(msg.sources) && msg.sources.length) {
+          var sourcesEl = buildSourcesElement(msg.sources);
+          if (sourcesEl) bubble.appendChild(sourcesEl);
+        }
+
+        var actions = document.createElement('div');
+        actions.className = 'msg-actions';
+        actions.innerHTML =
+          '<button type="button" class="action-btn" data-action="speak" aria-pressed="false" aria-label="Озвучити відповідь">' +
+            icon('volume') + '<span class="action-label">Озвучити</span>' +
+          '</button>' +
+          '<button type="button" class="action-btn" data-action="copy" aria-label="Скопіювати відповідь">' +
+            icon('copy') + '<span class="action-label">Скопіювати</span>' +
+          '</button>';
+
+        col.appendChild(bubble);
+        col.appendChild(actions);
+        article.appendChild(avatar);
+        article.appendChild(col);
+      }
+
+      fragment.appendChild(article);
+    }
+
+    els.messageList.appendChild(fragment);
+    refreshSpeechButtons();
+  }
+
+  function renderErrorCard() {
+    els.errorSlot.innerHTML = '';
+    if (!state.error) return;
+
+    var card = document.createElement('div');
+    card.className = 'error-card';
+    card.setAttribute('role', 'alert');
+    card.innerHTML =
+      '<div class="error-icon" aria-hidden="true">' + icon('alert') + '</div>' +
+      '<div class="error-body">' +
+        '<div class="error-title"></div>' +
+        '<div class="error-text"></div>' +
+        '<div class="error-actions">' +
+          '<button type="button" class="btn btn--small btn--primary" data-error-action="retry">' + icon('refresh') + 'Повторити</button>' +
+          '<button type="button" class="btn btn--small btn--secondary" data-error-action="dismiss">Приховати</button>' +
+        '</div>' +
+      '</div>';
+    card.querySelector('.error-title').textContent = state.error.title;
+    card.querySelector('.error-text').textContent = state.error.message;
+    els.errorSlot.appendChild(card);
+  }
+
+  function renderTyping() {
+    if (!state.pending) {
+      els.typingSlot.innerHTML = '';
+      return;
+    }
+    els.typingSlot.innerHTML =
+      '<div class="typing" role="status">' +
+        '<span class="msg-avatar" aria-hidden="true">' + AVATAR_SVG + '</span>' +
+        '<span class="typing-bubble">' +
+          '<span class="typing-dots" aria-hidden="true"><i></i><i></i><i></i></span>' +
+          '<span>Співрозмовник друкує…</span>' +
+        '</span>' +
+      '</div>';
+  }
+
+  function updateEmptyState() {
+    var hasMessages = state.messages.length > 0;
+    var showEmpty = !hasMessages && !state.pending;
+    els.emptyState.hidden = !showEmpty;
+    els.clearChatBtn.hidden = !hasMessages;
+    els.clearChatBtn.disabled = !hasMessages;
+
+    /* Заголовок у порожньому чаті нейтральний; заклик до налаштування показуємо лише без ключа. */
+    els.setupCta.hidden = hasActiveKey();
+  }
+
+  function updateComposer() {
+    var hasText = els.messageInput.value.trim().length > 0;
+    var hasContent = hasText || state.attachments.length > 0;
+    var busy = state.attachmentsBusy > 0;
+    els.sendBtn.disabled = state.pending || busy || !hasContent;
+    if (els.attachBtn) els.attachBtn.disabled = busy;
+    els.sendBtn.classList.toggle('is-loading', state.pending);
+    els.sendBtn.setAttribute('aria-label', state.pending ? 'Надсилання…' : 'Надіслати повідомлення');
+    els.sendBtn.setAttribute('aria-busy', state.pending ? 'true' : 'false');
+  }
+
+  function updateScrollButton() {
+    var chat = els.chat;
+    var distance = chat.scrollHeight - chat.scrollTop - chat.clientHeight;
+    var show = state.messages.length > 0 && distance > SCROLL_BUTTON_THRESHOLD;
+    els.scrollBottomBtn.classList.toggle('is-visible', show);
+    els.scrollBottomBtn.setAttribute('aria-hidden', show ? 'false' : 'true');
+    els.scrollBottomBtn.tabIndex = show ? 0 : -1;
+  }
+
+  function scrollToBottom(smooth) {
+    var chat = els.chat;
+    var max = Math.max(0, chat.scrollHeight - chat.clientHeight);
+    if (smooth && !prefersReducedMotion() && typeof chat.scrollTo === 'function') {
+      try {
+        chat.scrollTo({ top: max, behavior: 'smooth' });
+      } catch (e) {
+        chat.scrollTop = max;
+      }
+    } else {
+      chat.scrollTop = max;
+    }
+    updateScrollButton();
+  }
+
+  function autoGrow() {
+    var input = els.messageInput;
+    if (!input.value) {
+      input.style.height = 'auto';
+      input.style.overflowY = 'hidden';
+      return;
+    }
+    input.style.height = 'auto';
+    var max = 168;
+    var next = Math.min(input.scrollHeight, max);
+    input.style.height = next + 'px';
+    input.style.overflowY = input.scrollHeight > max ? 'auto' : 'hidden';
+  }
+
+  function announce(text) {
+    els.srLive.textContent = '';
+    window.clearTimeout(announce._timer);
+    announce._timer = window.setTimeout(function () {
+      els.srLive.textContent = text;
+    }, 40);
+  }
+
+  function showToast(message, type) {
+    var variant = type || 'info';
+    window.clearTimeout(toastTimer);
+    window.clearTimeout(toastCleanupTimer);
+    els.toastRegion.innerHTML = '';
+
+    var toast = document.createElement('div');
+    toast.className = 'toast toast--' + variant;
+    var iconName = variant === 'success' ? 'checkCircle' : (variant === 'error' ? 'alert' : 'info');
+    toast.innerHTML = '<span class="toast-icon" aria-hidden="true">' + icon(iconName) + '</span><span class="toast-text"></span>';
+    toast.querySelector('.toast-text').textContent = message;
+    els.toastRegion.appendChild(toast);
+
+    /* Примусово запускаємо перемальовування, щоб анімація появи спрацювала. */
+    void toast.offsetWidth;
+    toast.classList.add('is-visible');
+
+    toastTimer = window.setTimeout(function () {
+      toast.classList.remove('is-visible');
+      toastCleanupTimer = window.setTimeout(function () {
+        if (toast.parentNode === els.toastRegion) els.toastRegion.removeChild(toast);
+      }, 260);
+    }, TOAST_DURATION_MS);
+  }
+
+  function renderAll() {
+    applyFontSize(state.settings.fontSize);
+    updateFileInputAccept();
+    updateEmptyState();
+    renderMessages();
+    renderAttachTray();
+    renderErrorCard();
+    renderTyping();
+    updateComposer();
+    updateScrollButton();
+  }
+
+  /* ============================================================
+     Модальні вікна та керування фокусом
+     ============================================================ */
+
+  var FOCUSABLE_SELECTOR = 'a[href], button:not([disabled]), input:not([disabled]), textarea:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+  function isElementVisible(el) {
+    if (!el || !el.isConnected) return false;
+    if (el.hidden) return false;
+    if (el.closest && el.closest('[hidden]')) return false;
+    return !!(el.getClientRects && el.getClientRects().length);
+  }
+
+  function setBackgroundInert(inert) {
+    var items = [els.topbar, els.chatWrap, els.composer];
+    for (var i = 0; i < items.length; i++) {
+      var el = items[i];
+      el.inert = !!inert;
+      if (inert) el.setAttribute('aria-hidden', 'true');
+      else el.removeAttribute('aria-hidden');
+    }
+  }
+
+  function focusElement(el) {
+    if (!el || typeof el.focus !== 'function') return;
+    try {
+      el.focus({ preventScroll: true });
+    } catch (e) {
+      try { el.focus(); } catch (err) {}
+    }
+  }
+
+  function openLayer(layer, focusTarget, restoreTarget) {
+    var active = document.activeElement;
+    var trigger = restoreTarget !== undefined
+      ? restoreTarget
+      : (active && active !== document.body ? active : null);
+
+    layer.inert = false;
+    layer.removeAttribute('inert');
+    layer.removeAttribute('aria-hidden');
+    setBackgroundInert(true);
+    void layer.offsetWidth;
+    layer.classList.add('is-open');
+    layer.setAttribute('aria-hidden', 'false');
+
+    state.modal = { layer: layer, trigger: trigger };
+
+    window.setTimeout(function () {
+      if (state.modal && state.modal.layer === layer && focusTarget) focusElement(focusTarget);
+    }, 30);
+  }
+
+  function fallbackFocusTarget() {
+    if (hasActiveKey()) return els.messageInput;
+    if (isElementVisible(els.setupCta)) return els.setupCta;
+    return els.openSettingsBtn;
+  }
+
+  function closeLayer(layer, restoreTarget) {
+    var trigger = state.modal && state.modal.layer === layer ? state.modal.trigger : null;
+    if (state.modal && state.modal.layer === layer) state.modal = null;
+
+    layer.classList.remove('is-open');
+    layer.setAttribute('aria-hidden', 'true');
+    layer.inert = true;
+    layer.setAttribute('inert', '');
+    setBackgroundInert(false);
+
+    var target = restoreTarget !== undefined ? restoreTarget : trigger;
+    if (!isElementVisible(target)) target = fallbackFocusTarget();
+    if (isElementVisible(target)) focusElement(target);
+  }
+
+  function getFocusableInLayer(layer) {
+    var nodes = layer.querySelectorAll(FOCUSABLE_SELECTOR);
+    var out = [];
+    for (var i = 0; i < nodes.length; i++) {
+      if (isElementVisible(nodes[i])) out.push(nodes[i]);
+    }
+    return out;
+  }
+
+  function onDocumentKeyDown(e) {
+    if (!state.modal) return;
+    var layer = state.modal.layer;
+
+    if (e.key === 'Escape' || e.key === 'Esc') {
+      e.preventDefault();
+      if (layer === els.settingsLayer) cancelSettings();
+      else if (layer === els.clearLayer) closeClearModal();
+      return;
+    }
+
+    if (e.key === 'Tab') {
+      var items = getFocusableInLayer(layer);
+      if (!items.length) {
+        e.preventDefault();
+        focusElement(layer.querySelector('[tabindex="-1"]') || layer);
+        return;
+      }
+      var index = items.indexOf(document.activeElement);
+      if (e.shiftKey) {
+        if (index <= 0) {
+          e.preventDefault();
+          focusElement(items[items.length - 1]);
+        }
+      } else {
+        if (index === -1 || index === items.length - 1) {
+          e.preventDefault();
+          focusElement(items[0]);
+        }
+      }
+    }
+  }
+/* ============================================================
+     Налаштування: чернетка, форма, перевірка полів
+     ============================================================ */
+
+  function fieldRefs(name) {
+    if (name === 'key') return { input: els.settingsKey, error: els.keyError };
+    if (name === 'model') return { input: els.settingsModel, error: els.modelError };
+    if (name === 'base') return { input: els.settingsBaseUrl, error: els.baseUrlError };
+    return null;
+  }
+
+  function setFieldError(name, message) {
+    var refs = fieldRefs(name);
+    if (!refs) return;
+    var text = message || '';
+    refs.input.classList.toggle('has-error', !!text);
+    if (text) {
+      refs.input.setAttribute('aria-invalid', 'true');
+      refs.error.textContent = text;
+      refs.error.hidden = false;
+    } else {
+      refs.input.removeAttribute('aria-invalid');
+      refs.error.textContent = '';
+      refs.error.hidden = true;
+    }
+  }
+
+  function clearFormErrors() {
+    setFieldError('key', '');
+    setFieldError('model', '');
+    setFieldError('base', '');
+  }
+
+  function setKeyVisibility(visible) {
+    var show = !!visible;
+    els.settingsKey.type = show ? 'text' : 'password';
+    els.toggleKeyBtn.setAttribute('aria-pressed', show ? 'true' : 'false');
+    els.toggleKeyBtn.setAttribute('aria-label', show ? 'Приховати ключ' : 'Показати ключ');
+    els.toggleKeyBtn.innerHTML = icon(show ? 'eyeOff' : 'eye');
+  }
+
+  function toggleKeyVisibility() {
+    setKeyVisibility(els.toggleKeyBtn.getAttribute('aria-pressed') !== 'true');
+  }
+
+  function loadProviderForm(providerId) {
+    var provider = PROVIDERS[providerId];
+    var profile = settingsDraft.profiles[providerId];
+    var hasBaseUrl = providerUsesBaseUrl(providerId);
+
+    els.settingsKey.value = profile.apiKey || '';
+    els.settingsKey.placeholder = provider.keyPlaceholder || 'Ваш ключ API';
+    els.settingsModel.value = profile.model || '';
+    els.settingsModel.placeholder = provider.modelPlaceholder;
+    els.settingsBaseUrl.value = hasBaseUrl ? (profile.baseUrl || '') : '';
+    els.settingsBaseUrl.placeholder = provider.defaultBaseUrl || '';
+    els.baseUrlField.hidden = !hasBaseUrl;
+    els.baseUrlHelp.textContent = provider.baseUrlHelp || '';
+
+    els.modelHelp.textContent = provider.modelHelp;
+    els.keyHelp.innerHTML = 'Ключ зберігається лише в цьому браузері. ' +
+      '<a href="' + escapeHtml(provider.keyLink) + '" target="_blank" rel="noopener noreferrer">' +
+      escapeHtml(provider.keyLinkLabel) + '</a>';
+    els.webSearchHelp.textContent = provider.webSearchHelp || '';
+
+    setKeyVisibility(false);
+  }
+
+  function syncProviderRadios() {
+    for (var i = 0; i < els.providerInputs.length; i++) {
+      els.providerInputs[i].checked = els.providerInputs[i].value === draftProvider;
+    }
+    for (var j = 0; j < els.providerOptions.length; j++) {
+      var option = els.providerOptions[j];
+      option.classList.toggle('is-checked', option.getAttribute('data-provider-option') === draftProvider);
+    }
+  }
+
+  function stashProviderForm(providerId) {
+    if (!settingsDraft || !settingsDraft.profiles[providerId]) return;
+    var profile = settingsDraft.profiles[providerId];
+    profile.apiKey = els.settingsKey.value;
+    profile.model = els.settingsModel.value;
+    if (providerUsesBaseUrl(providerId)) profile.baseUrl = els.settingsBaseUrl.value;
+  }
+
+  function onSettingsFormChange(e) {
+    var target = e.target;
+    if (!target || target.name !== 'provider' || !target.checked) return;
+    var nextProvider = target.value;
+    if (nextProvider === draftProvider) return;
+    stashProviderForm(draftProvider);
+    draftProvider = nextProvider;
+    clearFormErrors();
+    loadProviderForm(draftProvider);
+    syncProviderRadios();
+  }
+
+  function renderFontDraft() {
+    draftFontSize = clampFontSize(draftFontSize);
+    els.fontValue.innerHTML = '<span class="font-number">' + draftFontSize + '</span> <span class="font-unit">px</span>';
+    els.fontPreview.style.fontSize = draftFontSize + 'px';
+    els.fontMinusBtn.disabled = draftFontSize <= FONT_MIN;
+    els.fontPlusBtn.disabled = draftFontSize >= FONT_MAX;
+    document.documentElement.style.setProperty('--chat-font', draftFontSize + 'px');
+  }
+
+  function changeFontDraft(delta) {
+    draftFontSize = clampFontSize(draftFontSize + delta);
+    renderFontDraft();
+  }
+
+  function openSettings(options) {
+    if (state.modal) return;
+    var opts = options || {};
+
+    settingsDraft = {
+      provider: state.settings.provider,
+      fontSize: state.settings.fontSize,
+      systemPrompt: state.settings.systemPrompt,
+      webSearch: state.settings.webSearch !== false,
+      profiles: clone(state.settings.profiles)
+    };
+    draftProvider = settingsDraft.provider;
+    draftFontSize = state.settings.fontSize;
+
+    clearFormErrors();
+    loadProviderForm(draftProvider);
+    syncProviderRadios();
+    els.settingsPrompt.value = settingsDraft.systemPrompt;
+    els.webSearchToggle.checked = settingsDraft.webSearch;
+    els.settingsScroll.scrollTop = 0;
+    renderFontDraft();
+
+    openLayer(
+      els.settingsLayer,
+      opts.focusKey ? els.settingsKey : els.settingsSheet,
+      opts.restoreTarget
+    );
+  }
+
+  function cancelSettings() {
+    if (state.modal && state.modal.layer !== els.settingsLayer) return;
+    settingsDraft = null;
+    clearFormErrors();
+    applyFontSize(state.settings.fontSize);
+    closeLayer(els.settingsLayer);
+  }
+
+  function cleanProfileForSave(providerId) {
+    var provider = PROVIDERS[providerId];
+    var src = settingsDraft.profiles[providerId] || {};
+    var apiKey = String(src.apiKey == null ? '' : src.apiKey).trim();
+    var model = String(src.model == null ? '' : src.model).trim();
+    if (providerId === 'gemini') model = model.replace(/^models\//i, '');
+    if (!model) model = provider.defaultModel;
+
+    var profile = { apiKey: apiKey, model: model };
+    if (providerUsesBaseUrl(providerId)) {
+      var rawBase = String(src.baseUrl == null ? '' : src.baseUrl).trim();
+      var norm = normalizeBaseUrl(rawBase || provider.defaultBaseUrl, provider.defaultBaseUrl);
+      profile.baseUrl = norm.ok ? norm.value : provider.defaultBaseUrl;
+    }
+    return profile;
+  }
+
+  function handleSettingsSubmit(e) {
+    if (e && e.preventDefault) e.preventDefault();
+    if (!settingsDraft) return;
+
+    clearFormErrors();
+    stashProviderForm(draftProvider);
+
+    var providerId = draftProvider;
+    var profile = settingsDraft.profiles[providerId];
+    profile.apiKey = String(profile.apiKey == null ? '' : profile.apiKey).trim();
+    profile.model = String(profile.model == null ? '' : profile.model).trim();
+    if (providerId === 'gemini') profile.model = profile.model.replace(/^models\//i, '');
+
+    var firstInvalid = null;
+
+    if (!profile.apiKey) {
+      setFieldError('key', 'Введіть ключ API.');
+      firstInvalid = firstInvalid || els.settingsKey;
+    }
+
+    if (!profile.model) {
+      setFieldError('model', 'Вкажіть назву моделі.');
+      firstInvalid = firstInvalid || els.settingsModel;
+    }
+
+    if (providerUsesBaseUrl(providerId)) {
+      var baseResult = normalizeBaseUrl(els.settingsBaseUrl.value, PROVIDERS[providerId].defaultBaseUrl);
+      if (!baseResult.ok) {
+        setFieldError('base', baseResult.error);
+        firstInvalid = firstInvalid || els.settingsBaseUrl;
+      } else {
+        profile.baseUrl = baseResult.value;
+        els.settingsBaseUrl.value = baseResult.value;
+      }
+    }
+
+    if (firstInvalid) {
+      focusElement(firstInvalid);
+      return;
+    }
+
+    var nextProfiles = {};
+    for (var p = 0; p < PROVIDER_KEYS.length; p++) {
+      nextProfiles[PROVIDER_KEYS[p]] = cleanProfileForSave(PROVIDER_KEYS[p]);
+    }
+
+    var next = {
+      version: 1,
+      provider: providerId,
+      fontSize: clampFontSize(draftFontSize),
+      systemPrompt: String(els.settingsPrompt.value || '').trim(),
+      webSearch: !!els.webSearchToggle.checked,
+      profiles: nextProfiles
+    };
+
+    state.settings = next;
+    settingsDraft = null;
+    applyFontSize(next.fontSize);
+    updateFileInputAccept();
+    updateEmptyState();
+    autoGrow();
+    renderFontDraft();
+    closeLayer(els.settingsLayer);
+    updateScrollButton();
+    if (state.messages.length) scrollToBottom(false);
+
+    var saved = persistSettings();
+    if (saved) showToast('Налаштування збережено.', 'success');
+  }
+/* ============================================================
+     Збереження стану та запити до API
+     ============================================================ */
+
+  function persistSettings() {
+    var ok = writeStorage(STORAGE_KEYS.settings, state.settings);
+    if (!ok) {
+      showToast('Не вдалося зберегти налаштування на пристрої. Перевірте, чи не заповнено пам’ять.', 'error');
+    }
+    return ok;
+  }
+
+  /* Якщо історія з вкладеннями не вміщується в пам’ять, зберігаємо її без найстаріших вкладень. */
+  function stripOldestAttachmentsForStorage(messages) {
+    var copy = clone(messages);
+    for (var i = 0; i < copy.length; i++) {
+      var msg = copy[i];
+      if (msg && msg.role === 'user' && Array.isArray(msg.attachments) && msg.attachments.length) {
+        if (typeof msg.text === 'string' && msg.text.trim()) {
+          delete msg.attachments;
+        } else {
+          copy.splice(i, 1);
+          if (copy[i] && copy[i].role === 'assistant') copy.splice(i, 1);
+        }
+        return copy;
+      }
+    }
+    return null;
+  }
+
+  function persistMessages() {
+    if (writeStorage(STORAGE_KEYS.messages, state.messages)) return true;
+    var working = clone(state.messages);
+    while (true) {
+      var trimmed = stripOldestAttachmentsForStorage(working);
+      if (!trimmed) break;
+      working = trimmed;
+      if (writeStorage(STORAGE_KEYS.messages, working)) {
+        showToast('Історію збережено без частини старих вкладень: пам’ять пристрою заповнена.', 'info');
+        return true;
+      }
+    }
+    showToast('Не вдалося зберегти історію на пристрої. Можливо, пам’ять переповнена.', 'error');
+    return false;
+  }
+
+  function ApiError(code, message, title) {
+    this.name = 'ApiError';
+    this.code = code;
+    this.message = message;
+    this.title = title || '';
+  }
+  ApiError.prototype = Object.create(Error.prototype);
+  ApiError.prototype.constructor = ApiError;
+
+  function redactSensitive(text, settings) {
+    var out = String(text == null ? '' : text);
+    var source = settings || state.settings;
+    var secrets = [];
+
+    if (source && source.profiles) {
+      for (var p = 0; p < PROVIDER_KEYS.length; p++) {
+        var profile = source.profiles[PROVIDER_KEYS[p]];
+        if (profile && typeof profile.apiKey === 'string' && profile.apiKey.trim()) {
+          secrets.push(profile.apiKey.trim());
+        }
+      }
+    }
+
+    secrets.sort(function (a, b) { return b.length - a.length; });
+    for (var i = 0; i < secrets.length; i++) {
+      var secret = secrets[i];
+      if (secret && secret.length >= 4) out = out.split(secret).join('[ключ приховано]');
+    }
+
+    out = out.replace(/\bAIza[0-9A-Za-z_\-]{8,}\b/g, '[ключ приховано]');
+    out = out.replace(/\bsk-or-v1-[0-9A-Za-z_\-]{8,}\b/g, '[ключ приховано]');
+    out = out.replace(/\bgsk_[0-9A-Za-z_\-]{8,}\b/g, '[ключ приховано]');
+    out = out.replace(/\bsk-[0-9A-Za-z_\-]{12,}\b/g, '[ключ приховано]');
+    out = out.replace(/([?&]key=)[^&\s]+/gi, '$1[ключ приховано]');
+    return out;
+  }
+
+  function cleanDetail(detail) {
+    var text = String(detail == null ? '' : detail).replace(/\s+/g, ' ').trim();
+    if (!text) return '';
+    if (text.length > 240) text = text.slice(0, 237).replace(/\s+\S*$/, '') + '…';
+    return text;
+  }
+
+  function extractErrorDetail(data) {
+    if (!data) return '';
+    if (typeof data === 'string') return data;
+    if (Array.isArray(data)) {
+      if (data.length && data[0] && data[0].error) return extractErrorDetail(data[0].error);
+      return '';
+    }
+    if (typeof data !== 'object') return '';
+    if (typeof data.error === 'string') return data.error;
+    if (data.error && typeof data.error === 'object') {
+      if (typeof data.error.message === 'string' && data.error.message.trim()) return data.error.message;
+      if (typeof data.error.status === 'string') return data.error.status;
+      if (typeof data.error.type === 'string') return data.error.type;
+    }
+    if (typeof data.message === 'string') return data.message;
+    if (typeof data.detail === 'string') return data.detail;
+    return '';
+  }
+
+  function buildHttpErrorInfo(status, detail, settings) {
+    var clean = redactSensitive(cleanDetail(detail), settings);
+    var title = 'Помилка сервісу';
+    var message = 'Сервіс не зміг обробити запит (HTTP ' + status + '). Спробуйте ще раз.';
+
+    if (status === 400) {
+      title = 'Сервіс відхилив запит';
+      message = 'Перевірте назву моделі та параметри підключення.';
+    } else if (status === 401 || status === 403) {
+      title = 'Перевірте ключ API';
+      message = 'Сервіс відхилив ключ. Можливо, він неправильний або прострочений. Відкрийте налаштування та вставте інший ключ.';
+    } else if (status === 402) {
+      title = 'Недостатньо коштів';
+      message = 'На балансі сервісу недостатньо коштів. Виберіть безкоштовну модель або поповніть баланс.';
+    } else if (status === 404) {
+      title = 'Модель або адресу не знайдено';
+      message = 'Перевірте назву моделі та базову адресу в налаштуваннях.';
+    } else if (status === 408) {
+      title = 'Час очікування вичерпано';
+      message = 'Сервіс не встиг обробити запит. Спробуйте ще раз.';
+    } else if (status === 413) {
+      title = 'Запит завеликий';
+      message = 'Скоротіть повідомлення або очистіть історію розмови.';
+    } else if (status === 429) {
+      title = 'Перевищено ліміт запитів';
+      message = 'Зачекайте трохи й спробуйте ще раз. Ліміт безкоштовних моделей може бути вичерпано.';
+    } else if (status >= 500) {
+      title = 'Сервіс тимчасово недоступний';
+      message = 'Спробуйте ще раз трохи пізніше.';
+    }
+
+    if (clean) {
+      message += ' Деталі: ' + clean + (/[.!?…]$/.test(clean) ? '' : '.');
+    }
+    return { title: title, message: message };
+  }
+
+  function dataUrlBase64(dataUrl) {
+    var comma = typeof dataUrl === 'string' ? dataUrl.indexOf(',') : -1;
+    return comma >= 0 ? dataUrl.slice(comma + 1) : '';
+  }
+
+  function attachmentTextBlock(att) {
+    return 'Прикріплений файл «' + att.name + '»:\n' + att.text;
+  }
+
+  function appendGeminiTurn(contents, role, parts) {
+    if (!parts.length) return;
+    var last = contents.length ? contents[contents.length - 1] : null;
+    if (!last || last.role !== role) {
+      contents.push({ role: role, parts: parts });
+      return;
+    }
+    var tail = last.parts.length ? last.parts[last.parts.length - 1] : null;
+    var head = parts[0];
+    if (tail && head && typeof tail.text === 'string' && typeof head.text === 'string') {
+      tail.text += '\n\n' + head.text;
+      for (var k = 1; k < parts.length; k++) last.parts.push(parts[k]);
+    } else {
+      for (var p = 0; p < parts.length; p++) last.parts.push(parts[p]);
+    }
+  }
+
+  function buildGeminiRequest(settings, messages, useSearch) {
+    var contents = [];
+    for (var i = 0; i < messages.length; i++) {
+      var msg = messages[i];
+      if (!msg || (msg.role !== 'user' && msg.role !== 'assistant')) continue;
+      var text = typeof msg.text === 'string' ? msg.text : '';
+      var atts = msg.role === 'user' ? sanitizeAttachments(msg.attachments) : [];
+      if (!text.trim() && !atts.length) continue;
+
+      var parts = [];
+      for (var a = 0; a < atts.length; a++) {
+        var att = atts[a];
+        if (att.kind === 'image' || att.kind === 'pdf') {
+          var base64 = dataUrlBase64(att.dataUrl);
+          if (!base64) continue;
+          parts.push({ inline_data: { mime_type: att.mime, data: base64 } });
+        } else if (att.kind === 'text') {
+          parts.push({ text: attachmentTextBlock(att) });
+        }
+      }
+      if (text.trim()) parts.push({ text: text });
+      if (!parts.length) continue;
+
+      appendGeminiTurn(contents, msg.role === 'assistant' ? 'model' : 'user', parts);
+    }
+
+    var body = { contents: contents };
+    var system = String(settings.systemPrompt || '').trim();
+    if (system) body.systemInstruction = { parts: [{ text: system }] };
+    var search = useSearch === undefined ? settings.webSearch !== false : !!useSearch;
+    if (search) body.tools = [{ google_search: {} }];
+    return body;
+  }
+
+  function buildOpenAIRequest(settings, messages, useSearch) {
+    var list = [];
+    var system = String(settings.systemPrompt || '').trim();
+    if (system) list.push({ role: 'system', content: system });
+    var hasPdf = false;
+    for (var i = 0; i < messages.length; i++) {
+      var msg = messages[i];
+      if (!msg || (msg.role !== 'user' && msg.role !== 'assistant')) continue;
+      var text = typeof msg.text === 'string' ? msg.text : '';
+      if (msg.role === 'assistant') {
+        if (!text.trim()) continue;
+        list.push({ role: 'assistant', content: text });
+        continue;
+      }
+
+      var atts = sanitizeAttachments(msg.attachments);
+      if (!atts.length) {
+        if (!text.trim()) continue;
+        list.push({ role: 'user', content: text });
+        continue;
+      }
+
+      var parts = [];
+      for (var a = 0; a < atts.length; a++) {
+        var att = atts[a];
+        if (att.kind === 'image') {
+          parts.push({ type: 'image_url', image_url: { url: att.dataUrl } });
+        } else if (att.kind === 'pdf') {
+          hasPdf = true;
+          parts.push({ type: 'file', file: { filename: att.name, file_data: att.dataUrl } });
+        } else if (att.kind === 'text') {
+          parts.push({ type: 'text', text: attachmentTextBlock(att) });
+        }
+      }
+      if (text.trim()) parts.push({ type: 'text', text: text });
+      if (!parts.length) continue;
+      list.push({ role: 'user', content: parts });
+    }
+
+    var profile = settings.profiles.openai;
+    var body = { model: profile.model, messages: list };
+    var search = useSearch === undefined ? settings.webSearch !== false : !!useSearch;
+    if (search) body.tools = [{ type: 'openrouter:web_search' }];
+    /* PDF-файли на OpenRouter розбирає безкоштовний рушій Cloudflare AI, а не платний OCR. */
+    if (hasPdf) body.plugins = [{ id: 'file-parser', pdf: { engine: 'cloudflare-ai' } }];
+    return body;
+  }
+
+  /* Вибудовує план: які саме зображення потраплять у запит Groq (не більше MAX_GROQ_IMAGES). */
+  function buildGroqImagePlan(messages, allowsImages) {
+    var plan = [];
+    var remaining = allowsImages ? MAX_GROQ_IMAGES : 0;
+    for (var i = messages.length - 1; i >= 0; i--) {
+      var msg = messages[i];
+      if (!msg || msg.role !== 'user') continue;
+      var atts = sanitizeAttachments(msg.attachments);
+      var flags = [];
+      var hasImage = false;
+      for (var a = atts.length - 1; a >= 0; a--) {
+        if (atts[a].kind !== 'image') continue;
+        hasImage = true;
+        if (remaining > 0) {
+          flags[a] = true;
+          remaining -= 1;
+        }
+      }
+      if (hasImage) plan[i] = flags;
+    }
+    return plan;
+  }
+
+  /* Groq Chat Completions не приймає PDF, а зображення — лише на сумісних моделях і в обмеженій кількості. */
+  function groqAttachmentPlaceholder(att, allowsImages, model) {
+    if (att.kind === 'pdf') {
+      return '[Файл «' + att.name + '» у форматі PDF не додано: Groq не підтримує PDF у чаті.]';
+    }
+    if (!allowsImages) {
+      return '[Зображення «' + att.name + '» не додано: модель Groq «' + model + '» не приймає зображення.]';
+    }
+    return '[Зображення «' + att.name + '» не додано: Groq приймає не більше ' + MAX_GROQ_IMAGES + ' зображень на запит.]';
+  }
+
+  function buildGroqRequest(settings, messages, useSearch) {
+    var profile = settings.profiles.groq;
+    var model = String(profile && profile.model ? profile.model : '').trim() || PROVIDERS.groq.defaultModel;
+    var allowsImages = groqModelSupportsImages(model);
+    var imagePlan = buildGroqImagePlan(messages, allowsImages);
+    var list = [];
+    var system = String(settings.systemPrompt || '').trim();
+    if (system) list.push({ role: 'system', content: system });
+
+    for (var i = 0; i < messages.length; i++) {
+      var msg = messages[i];
+      if (!msg || (msg.role !== 'user' && msg.role !== 'assistant')) continue;
+      var text = typeof msg.text === 'string' ? msg.text : '';
+      if (msg.role === 'assistant') {
+        if (!text.trim()) continue;
+        list.push({ role: 'assistant', content: text });
+        continue;
+      }
+
+      var atts = sanitizeAttachments(msg.attachments);
+      if (!atts.length) {
+        if (!text.trim()) continue;
+        list.push({ role: 'user', content: text });
+        continue;
+      }
+
+      var parts = [];
+      for (var a = 0; a < atts.length; a++) {
+        var att = atts[a];
+        if (att.kind === 'image') {
+          if (imagePlan[i] && imagePlan[i][a]) {
+            parts.push({ type: 'image_url', image_url: { url: att.dataUrl } });
+          } else {
+            parts.push({ type: 'text', text: groqAttachmentPlaceholder(att, allowsImages, model) });
+          }
+        } else if (att.kind === 'pdf') {
+          parts.push({ type: 'text', text: groqAttachmentPlaceholder(att, allowsImages, model) });
+        } else if (att.kind === 'text') {
+          parts.push({ type: 'text', text: attachmentTextBlock(att) });
+        }
+      }
+      if (text.trim()) parts.push({ type: 'text', text: text });
+      if (!parts.length) continue;
+      list.push({ role: 'user', content: parts });
+    }
+
+    var body = { model: model, messages: list };
+    var search = useSearch === undefined ? settings.webSearch !== false : !!useSearch;
+    /* Вбудований browser_search на Groq доступний лише на моделях GPT-OSS. */
+    if (search && groqModelSupportsSearch(model)) body.tools = [{ type: 'browser_search' }];
+    return body;
+  }
+
+  function extractGeminiSources(candidate) {
+    var out = [];
+    if (!candidate || typeof candidate !== 'object') return out;
+    var meta = candidate.groundingMetadata || candidate.grounding_metadata;
+    if (!meta || typeof meta !== 'object') return out;
+    var chunks = meta.groundingChunks || meta.grounding_chunks;
+    if (!Array.isArray(chunks)) return out;
+    for (var i = 0; i < chunks.length; i++) {
+      var web = chunks[i] && chunks[i].web;
+      if (web && typeof web.uri === 'string' && web.uri) {
+        out.push({ url: web.uri, title: typeof web.title === 'string' ? web.title : '' });
+      }
+    }
+    return out;
+  }
+
+  function collectUrlCitations(list, out, lenient) {
+    if (!Array.isArray(list)) return;
+    for (var i = 0; i < list.length; i++) {
+      var item = list[i];
+      if (typeof item === 'string') {
+        if (lenient) out.push({ url: item, title: '' });
+        continue;
+      }
+      if (!item || typeof item !== 'object') continue;
+      if (!lenient && item.type && item.type !== 'url_citation') continue;
+      var info = item.url_citation && typeof item.url_citation === 'object' ? item.url_citation : item;
+      var url = typeof info.url === 'string' ? info.url : (typeof info.uri === 'string' ? info.uri : '');
+      if (!url) continue;
+      out.push({ url: url, title: typeof info.title === 'string' ? info.title : '' });
+    }
+  }
+
+  /* Groq додає джерела в annotations, citations або executed_tools (пошук і результати браузера). */
+  function collectGroqCitations(message, out) {
+    if (!message || typeof message !== 'object') return;
+    collectUrlCitations(message.annotations, out);
+    collectUrlCitations(message.citations, out);
+    var tools = message.executed_tools;
+    if (!Array.isArray(tools)) return;
+    for (var i = 0; i < tools.length; i++) {
+      var tool = tools[i];
+      if (!tool || typeof tool !== 'object') continue;
+      var results = tool.search_results;
+      if (results && !Array.isArray(results) && typeof results === 'object') results = results.results;
+      if (Array.isArray(results)) collectUrlCitations(results, out, true);
+      if (Array.isArray(tool.browser_results)) collectUrlCitations(tool.browser_results, out, true);
+    }
+  }
+
+  function parseGeminiResponse(data) {
+    if (!data || typeof data !== 'object') {
+      throw new ApiError('invalid', 'Сервіс повернув некоректну відповідь. Спробуйте ще раз.', 'Некоректна відповідь');
+    }
+    var candidate = Array.isArray(data.candidates) && data.candidates.length ? data.candidates[0] : null;
+    var parts = candidate && candidate.content && Array.isArray(candidate.content.parts) ? candidate.content.parts : [];
+    var chunks = [];
+    for (var i = 0; i < parts.length; i++) {
+      var part = parts[i];
+      if (part && typeof part.text === 'string' && !part.thought) chunks.push(part.text);
+    }
+    var answer = chunks.join('').trim();
+    if (answer) return { text: answer, sources: sanitizeSources(extractGeminiSources(candidate)) };
+
+    var blockReason = data.promptFeedback && data.promptFeedback.blockReason;
+    var finishReason = candidate && candidate.finishReason;
+    if (blockReason || (finishReason && finishReason !== 'STOP' && finishReason !== 'MAX_TOKENS')) {
+      throw new ApiError(
+        'blocked',
+        'Сервіс заблокував відповідь через правила безпеки. Спробуйте переформулювати запит.',
+        'Відповідь заблоковано'
+      );
+    }
+    throw new ApiError('empty', 'Сервіс повернув порожню відповідь. Спробуйте ще раз.', 'Порожня відповідь');
+  }
+
+  function parseOpenAIResponse(data, providerId) {
+    if (!data || typeof data !== 'object') {
+      throw new ApiError('invalid', 'Сервіс повернув некоректну відповідь. Спробуйте ще раз.', 'Некоректна відповідь');
+    }
+    var choice = Array.isArray(data.choices) && data.choices.length ? data.choices[0] : null;
+    var content = '';
+    var citations = [];
+    if (providerId === 'groq') {
+      /* Джерела Groq інколи лежать не лише в message, а й поруч із ним. */
+      collectGroqCitations(data, citations);
+      if (choice) collectGroqCitations(choice, citations);
+    }
+    if (choice && choice.message) {
+      var message = choice.message;
+      if (providerId === 'groq') collectGroqCitations(message, citations);
+      else collectUrlCitations(message.annotations, citations);
+      var rawContent = message.content;
+      if (typeof rawContent === 'string') {
+        content = rawContent;
+      } else if (Array.isArray(rawContent)) {
+        var pieces = [];
+        for (var i = 0; i < rawContent.length; i++) {
+          var item = rawContent[i];
+          if (typeof item === 'string') pieces.push(item);
+          else if (item && typeof item.text === 'string') {
+            pieces.push(item.text);
+            collectUrlCitations(item.annotations, citations);
+          }
+        }
+        content = pieces.join('');
+      }
+    }
+    if (!content && choice && typeof choice.text === 'string') content = choice.text;
+    content = content.trim();
+    if (content) return { text: content, sources: sanitizeSources(citations) };
+
+    if (choice && choice.message && choice.message.refusal) {
+      throw new ApiError('refused', 'Модель відмовилася відповісти. Спробуйте переформулювати запит.', 'Відповідь відхилено');
+    }
+    throw new ApiError('empty', 'Сервіс повернув порожню відповідь. Спробуйте ще раз.', 'Порожня відповідь');
+  }
+
+  function isSearchToolRejection(status, detail) {
+    if (status !== 400 && status !== 422) return false;
+    return /tool|browser_search|google_search|web_search|grounding|function|unknown name|unknown field|additional propert|extra input|unrecognized request argument/i.test(String(detail || ''));
+  }
+
+  async function fetchApi(settings, messages, signal) {
+    var providerId = settings.provider;
+    var provider = PROVIDERS[providerId];
+    var profile = settings.profiles[providerId];
+
+    if (!provider || !profile) {
+      throw new ApiError('config', 'Не вдалося визначити сервіс. Відкрийте налаштування та виберіть сервіс ще раз.', 'Помилка налаштувань');
+    }
+    if (!profile.apiKey || !profile.apiKey.trim()) {
+      throw new ApiError('nokey', 'Спочатку додайте ключ API у налаштуваннях.', 'Потрібен ключ API');
+    }
+
+    var apiKey = profile.apiKey.trim();
+    var useSearch = settings.webSearch !== false;
+    var searchFellBack = false;
+    var searchSkipped = false;
+
+    /* Якщо сервіс не приймає інструмент пошуку, один раз повторюємо запит без нього. */
+    for (var attempt = 0; attempt < 2; attempt++) {
+      var url;
+      var options;
+      var body;
+
+      if (providerId === 'gemini') {
+        var geminiModel = String(profile.model || provider.defaultModel).trim().replace(/^models\//i, '') || provider.defaultModel;
+        url = 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(geminiModel) + ':generateContent';
+        body = buildGeminiRequest(settings, messages, useSearch);
+        options = {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'x-goog-api-key': apiKey
+          },
+          body: JSON.stringify(body),
+          signal: signal
+        };
+      } else {
+        var base = normalizeBaseUrl(profile.baseUrl || provider.defaultBaseUrl, provider.defaultBaseUrl);
+        var baseUrl = base.ok ? base.value : provider.defaultBaseUrl;
+        url = baseUrl.replace(/\/+$/, '') + '/chat/completions';
+        if (providerId === 'groq') {
+          body = buildGroqRequest(settings, messages, useSearch);
+          if (useSearch && !groqModelSupportsSearch(body.model)) searchSkipped = true;
+        } else {
+          body = buildOpenAIRequest(settings, messages, useSearch);
+        }
+        options = {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + apiKey
+          },
+          body: JSON.stringify(body),
+          signal: signal
+        };
+      }
+
+      var response;
+      try {
+        response = await window.fetch(url, options);
+      } catch (err) {
+        if (err && err.name === 'AbortError') throw err;
+        throw new ApiError('network', 'Не вдалося зв’язатися із сервісом. Перевірте інтернет і спробуйте ще раз.', 'Немає з’єднання');
+      }
+
+      var rawText = '';
+      try {
+        rawText = await response.text();
+      } catch (err) {
+        if (err && err.name === 'AbortError') throw err;
+        if (response.ok) {
+          throw new ApiError('invalid', 'Сервіс повернув некоректну відповідь. Спробуйте ще раз.', 'Некоректна відповідь');
+        }
+      }
+
+      var data = null;
+      var isJson = false;
+      if (rawText && rawText.trim()) {
+        try {
+          data = JSON.parse(rawText);
+          isJson = true;
+        } catch (e) {
+          isJson = false;
+        }
+      }
+
+      if (!response.ok) {
+        var detail = extractErrorDetail(data);
+        if (!detail && rawText && rawText.length <= 240 && rawText.indexOf('<') === -1) detail = rawText;
+        if (useSearch && isSearchToolRejection(response.status, detail)) {
+          useSearch = false;
+          searchFellBack = true;
+          continue;
+        }
+        var info = buildHttpErrorInfo(response.status, detail, settings);
+        throw new ApiError('http', info.message, info.title);
+      }
+
+      if (!isJson || data == null) {
+        throw new ApiError('invalid', 'Сервіс повернув некоректну відповідь. Спробуйте ще раз.', 'Некоректна відповідь');
+      }
+
+      if (data.error) {
+        var apiDetail = redactSensitive(cleanDetail(extractErrorDetail(data.error) || extractErrorDetail(data)), settings);
+        throw new ApiError(
+          'api',
+          apiDetail ? 'Сервіс повідомив про помилку: ' + apiDetail + (/[.!?…]$/.test(apiDetail) ? '' : '.') : 'Сервіс повідомив про помилку. Спробуйте ще раз.',
+          'Помилка сервісу'
+        );
+      }
+
+      var parsedAnswer = providerId === 'gemini' ? parseGeminiResponse(data) : parseOpenAIResponse(data, providerId);
+      parsedAnswer.searchFellBack = searchFellBack;
+      parsedAnswer.searchSkipped = providerId === 'groq' && searchSkipped;
+      return parsedAnswer;
+    }
+
+    throw new ApiError('invalid', 'Сервіс повернув некоректну відповідь. Спробуйте ще раз.', 'Некоректна відповідь');
+  }
+
+  async function runAssistantRequest() {
+    var seq = ++state.requestSeq;
+    var controller = new AbortController();
+    state.controller = controller;
+    var timedOut = false;
+    var answer = null;
+    var failure = null;
+
+    var timer = window.setTimeout(function () {
+      timedOut = true;
+      try { controller.abort(); } catch (e) {}
+    }, REQUEST_TIMEOUT_MS);
+
+    /* Мережеву частину відокремлюємо від відображення, щоб збій інтерфейсу не виглядав як помилка сервісу. */
+    try {
+      answer = await fetchApi(state.settings, state.messages.slice(), controller.signal);
+    } catch (err) {
+      failure = err || new Error('unknown');
+    } finally {
+      window.clearTimeout(timer);
+      if (state.controller === controller) state.controller = null;
+    }
+
+    if (seq !== state.requestSeq) return;
+
+    if (!failure) {
+      state.pending = false;
+      state.error = null;
+      var parsed = answer && typeof answer === 'object' ? answer : { text: String(answer == null ? '' : answer), sources: [] };
+      var assistantMsg = { id: uid(), role: 'assistant', text: parsed.text };
+      if (Array.isArray(parsed.sources) && parsed.sources.length) assistantMsg.sources = parsed.sources;
+      state.messages.push(assistantMsg);
+
+      persistMessages();
+      updateEmptyState();
+      renderTyping();
+      renderErrorCard();
+      renderMessages();
+      updateComposer();
+      scrollToBottom(false);
+      if (parsed.searchFellBack) {
+        showToast('Пошук в інтернеті недоступний для цього сервісу, тому відповідь отримано без нього.', 'info');
+      } else if (parsed.searchSkipped) {
+        showToast('Пошук в інтернеті на Groq працює лише з моделями GPT-OSS (openai/gpt-oss-120b, openai/gpt-oss-20b). Відповідь отримано без нього.', 'info');
+      }
+      announce(assistantMsg.sources && assistantMsg.sources.length
+        ? 'Відповідь отримано. Джерел: ' + assistantMsg.sources.length + '.'
+        : 'Відповідь отримано.');
+      return;
+    }
+
+    state.pending = false;
+    renderTyping();
+    updateEmptyState();
+    updateComposer();
+
+    if (failure.name === 'AbortError' && !timedOut) return;
+
+    var info;
+    if (timedOut) {
+      info = {
+        title: 'Час очікування вичерпано',
+        message: 'Сервіс не відповів протягом 2 хвилин. Перевірте з’єднання або спробуйте ще раз.'
+      };
+    } else if (failure.name === 'ApiError') {
+      info = {
+        title: failure.title || 'Не вдалося отримати відповідь',
+        message: redactSensitive(failure.message, state.settings)
+      };
+    } else if (failure.name === 'TypeError') {
+      info = {
+        title: 'Немає з’єднання',
+        message: 'Не вдалося зв’язатися із сервісом. Перевірте інтернет і спробуйте ще раз.'
+      };
+    } else {
+      info = {
+        title: 'Не вдалося отримати відповідь',
+        message: 'Сталася непередбачена помилка. Спробуйте ще раз.'
+      };
+    }
+
+    state.error = info;
+    renderErrorCard();
+    scrollToBottom(false);
+    announce('Не вдалося отримати відповідь.');
+  }
+
+  function startAssistantRequest() {
+    if (state.pending) return;
+    state.pending = true;
+    state.error = null;
+    renderErrorCard();
+    renderTyping();
+    updateEmptyState();
+    updateComposer();
+    scrollToBottom(false);
+    runAssistantRequest();
+  }
+
+  function cancelActiveRequest() {
+    state.requestSeq += 1;
+    if (state.controller) {
+      try { state.controller.abort(); } catch (e) {}
+      state.controller = null;
+    }
+    state.pending = false;
+  }
+
+  function sendMessage() {
+    if (state.pending || state.attachmentsBusy > 0) return;
+    var text = els.messageInput.value.trim();
+    var attachments = sanitizeAttachments(state.attachments);
+    if (!text && !attachments.length) return;
+
+    if (!hasActiveKey()) {
+      showToast('Спочатку додайте ключ API у налаштуваннях.', 'info');
+      openSettings({ focusKey: true, restoreTarget: els.messageInput });
+      return;
+    }
+
+    if (attachments.length) {
+      var blockedReason = attachmentsDraftBlockReason(state.settings, attachments);
+      if (blockedReason) {
+        showToast(blockedReason, 'error');
+        return;
+      }
+    }
+
+    var userMsg = { id: uid(), role: 'user', text: text };
+    if (attachments.length) userMsg.attachments = attachments;
+    state.messages.push(userMsg);
+    state.attachments = [];
+    els.messageInput.value = '';
+    autoGrow();
+    renderAttachTray();
+    updateEmptyState();
+    renderMessages();
+    persistMessages();
+    focusElement(els.messageInput);
+    startAssistantRequest();
+  }
+
+  function retryLastRequest() {
+    if (state.pending) return;
+    var last = state.messages.length ? state.messages[state.messages.length - 1] : null;
+    if (!last || last.role !== 'user') {
+      state.error = null;
+      renderErrorCard();
+      return;
+    }
+    if (!hasActiveKey()) {
+      showToast('Спочатку додайте ключ API у налаштуваннях.', 'info');
+      openSettings({ focusKey: true, restoreTarget: els.messageInput });
+      return;
+    }
+    state.error = null;
+    renderErrorCard();
+    startAssistantRequest();
+  }
+
+  function onErrorAction(e) {
+    var button = e.target && e.target.closest ? e.target.closest('[data-error-action]') : null;
+    if (!button) return;
+    var action = button.getAttribute('data-error-action');
+    if (action === 'retry') {
+      retryLastRequest();
+    } else if (action === 'dismiss') {
+      state.error = null;
+      renderErrorCard();
+      updateScrollButton();
+      announce('Повідомлення про помилку приховано.');
+    }
+  }
+/* ============================================================
+     Озвучення відповідей (українська мова)
+     ============================================================ */
+
+  function pickUkrainianVoice(synth) {
+    var voices = [];
+    try {
+      voices = synth.getVoices() || [];
+    } catch (e) {
+      return null;
+    }
+    var ukrainian = [];
+    for (var i = 0; i < voices.length; i++) {
+      var voice = voices[i];
+      if (voice && typeof voice.lang === 'string' && /^uk(?:[-_]|$)/i.test(voice.lang)) {
+        ukrainian.push(voice);
+      }
+    }
+    if (!ukrainian.length) return null;
+    for (var j = 0; j < ukrainian.length; j++) {
+      if (/^uk[-_]UA$/i.test(ukrainian[j].lang)) return ukrainian[j];
+    }
+    return ukrainian[0];
+  }
+
+  function stopSpeech() {
+    var had = state.speakingId !== null || state.utterance !== null;
+    state.speakingId = null;
+    state.utterance = null;
+    if (window.speechSynthesis) {
+      try { window.speechSynthesis.cancel(); } catch (e) {}
+    }
+    if (had) refreshSpeechButtons();
+  }
+
+  function toggleSpeech(messageId) {
+    var msg = findMessage(messageId);
+    if (!msg || msg.role !== 'assistant') return;
+
+    if (!window.speechSynthesis || typeof window.SpeechSynthesisUtterance !== 'function') {
+      showToast('Синтез мовлення недоступний у цьому браузері.', 'error');
+      return;
+    }
+
+    var synth = window.speechSynthesis;
+
+    if (state.speakingId === messageId) {
+      state.speakingId = null;
+      state.utterance = null;
+      try { synth.cancel(); } catch (e) {}
+      refreshSpeechButtons();
+      return;
+    }
+
+    if (state.speakingId !== null || state.utterance !== null) {
+      try { synth.cancel(); } catch (e) {}
+    }
+
+    var speechText = markdownToPlainText(msg.text);
+    if (!speechText) {
+      showToast('Немає тексту для озвучення.', 'info');
+      return;
+    }
+
+    var utterance;
+    try {
+      utterance = new window.SpeechSynthesisUtterance(speechText);
+    } catch (e) {
+      showToast('Синтез мовлення недоступний у цьому браузері.', 'error');
+      return;
+    }
+
+    utterance.lang = 'uk-UA';
+    var voice = pickUkrainianVoice(synth);
+    if (voice) utterance.voice = voice;
+    utterance.rate = 1;
+    utterance.pitch = 1;
+    utterance.volume = 1;
+
+    state.speakingId = messageId;
+    state.utterance = utterance;
+    refreshSpeechButtons();
+
+    var finished = false;
+    function finish(isError) {
+      if (finished) return;
+      finished = true;
+      if (state.utterance !== utterance) return;
+      state.utterance = null;
+      if (state.speakingId === messageId) state.speakingId = null;
+      refreshSpeechButtons();
+      if (isError) showToast('Не вдалося озвучити відповідь. Перевірте доступність синтезу мовлення.', 'error');
+    }
+
+    utterance.onend = function () { finish(false); };
+    utterance.onerror = function (event) {
+      var code = event && event.error;
+      if (code === 'canceled' || code === 'interrupted') {
+        finish(false);
+        return;
+      }
+      finish(true);
+    };
+
+    try {
+      synth.speak(utterance);
+    } catch (e) {
+      finish(true);
+    }
+  }
+
+  /* ============================================================
+     Копіювання тексту відповіді
+     ============================================================ */
+
+  function copyMessage(msg) {
+    if (!msg) return;
+    var text = msg.text;
+
+    function done(ok) {
+      if (ok) {
+        setCopyButtonState(msg.id, true);
+        window.clearTimeout(state.copyTimers[msg.id]);
+        state.copyTimers[msg.id] = window.setTimeout(function () {
+          delete state.copyTimers[msg.id];
+          setCopyButtonState(msg.id, false);
+        }, COPY_FEEDBACK_MS);
+      } else {
+        showToast('Не вдалося скопіювати текст. Виділіть його вручну.', 'error');
+      }
+    }
+
+    function fallback() {
+      var ok = false;
+      var area = null;
+      var previousFocus = document.activeElement;
+      try {
+        area = document.createElement('textarea');
+        area.value = text;
+        area.setAttribute('readonly', '');
+        area.style.position = 'fixed';
+        area.style.top = '0';
+        area.style.left = '-9999px';
+        area.style.opacity = '0';
+        document.body.appendChild(area);
+        area.focus();
+        area.select();
+        try { area.setSelectionRange(0, area.value.length); } catch (e) {}
+        ok = document.execCommand('copy');
+      } catch (e) {
+        ok = false;
+      }
+      if (area && area.parentNode) area.parentNode.removeChild(area);
+      if (previousFocus && previousFocus.isConnected && typeof previousFocus.focus === 'function') {
+        try { previousFocus.focus({ preventScroll: true }); } catch (e2) {}
+      }
+      done(!!ok);
+    }
+
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+      var promise;
+      try {
+        promise = navigator.clipboard.writeText(text);
+      } catch (e) {
+        fallback();
+        return;
+      }
+      Promise.resolve(promise).then(function () { done(true); }, function () { fallback(); });
+    } else {
+      fallback();
+    }
+  }
+
+  function onMessageAction(e) {
+    var button = e.target && e.target.closest ? e.target.closest('[data-action]') : null;
+    if (!button || !els.messageList.contains(button)) return;
+    var article = button.closest('.msg');
+    var id = article ? article.dataset.id : '';
+    var msg = findMessage(id);
+    if (!msg) return;
+    var action = button.getAttribute('data-action');
+    if (action === 'speak') toggleSpeech(id);
+    else if (action === 'copy') copyMessage(msg);
+  }
+
+  /* ============================================================
+     Очищення розмови
+     ============================================================ */
+
+  function openClearModal(restoreTarget) {
+    if (!state.messages.length) return;
+    openLayer(els.clearLayer, els.clearCancelBtn, restoreTarget);
+  }
+
+  function closeClearModal() {
+    if (state.modal && state.modal.layer !== els.clearLayer) return;
+    closeLayer(els.clearLayer);
+  }
+
+  function confirmClearChat() {
+    if (state.modal && state.modal.layer !== els.clearLayer) return;
+
+    cancelActiveRequest();
+    stopSpeech();
+
+    state.messages = [];
+    state.error = null;
+    state.attachments = [];
+    state.attachEpoch += 1;
+    try { els.fileInput.value = ''; } catch (e) {}
+    els.messageInput.value = '';
+    autoGrow();
+
+    updateEmptyState();
+    renderMessages();
+    renderAttachTray();
+    renderErrorCard();
+    renderTyping();
+    updateComposer();
+    updateScrollButton();
+
+    var saved = persistMessages();
+    announce('Розмову очищено.');
+
+    var restore = hasActiveKey() ? els.messageInput : els.setupCta;
+    closeLayer(els.clearLayer, restore);
+    if (saved) showToast('Розмову очищено.', 'success');
+  }
+
+  /* ============================================================
+     Прикріплені файли: читання, стиснення зображень, перевірка
+     ============================================================ */
+
+  var IMAGE_EXTENSIONS = { png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', webp: 'image/webp' };
+  var TEXT_EXTENSIONS = {
+    txt: 1, text: 1, md: 1, markdown: 1, csv: 1, tsv: 1, json: 1, jsonl: 1, ndjson: 1,
+    xml: 1, yaml: 1, yml: 1, toml: 1, ini: 1, cfg: 1, conf: 1, log: 1, js: 1, mjs: 1,
+    cjs: 1, jsx: 1, ts: 1, tsx: 1, css: 1, scss: 1, less: 1, html: 1, htm: 1, xhtml: 1,
+    py: 1, java: 1, kt: 1, kts: 1, c: 1, h: 1, cpp: 1, hpp: 1, cs: 1, go: 1, rs: 1,
+    rb: 1, php: 1, sh: 1, bash: 1, zsh: 1, bat: 1, ps1: 1, sql: 1, vue: 1, svelte: 1,
+    swift: 1, dart: 1, lua: 1, r: 1, tex: 1, env: 1, gitignore: 1
+  };
+  var TEXT_MIME_TYPES = {
+    'application/json': 1,
+    'application/xml': 1,
+    'application/javascript': 1,
+    'application/x-javascript': 1,
+    'application/x-yaml': 1,
+    'application/yaml': 1,
+    'application/toml': 1,
+    'application/sql': 1,
+    'application/x-sh': 1,
+    'application/x-httpd-php': 1
+  };
+
+  function fileExtension(name) {
+    var match = /\.([A-Za-z0-9]+)$/.exec(String(name == null ? '' : name).trim());
+    return match ? match[1].toLowerCase() : '';
+  }
+
+  function attachmentKindForFile(file) {
+    var type = String(file && file.type ? file.type : '').toLowerCase().split(';')[0].trim();
+    var ext = fileExtension(file && file.name);
+    var lower = String(file && file.name ? file.name : '').toLowerCase();
+
+    if (type === 'image/png' || type === 'image/jpeg' || type === 'image/webp') return 'image';
+    if (type.indexOf('image/') === 0) return '';
+    if (type === 'application/pdf') return 'pdf';
+    if (type.indexOf('text/') === 0 || TEXT_MIME_TYPES[type]) return 'text';
+    if (IMAGE_EXTENSIONS[ext] && (!type || type === 'application/octet-stream')) return 'image';
+    if (ext === 'pdf' && (!type || type === 'application/octet-stream')) return 'pdf';
+    if (TEXT_EXTENSIONS[ext] && type.indexOf('video/') !== 0 && type.indexOf('audio/') !== 0) return 'text';
+    if (!type && (lower === 'dockerfile' || lower === 'makefile')) return 'text';
+    return '';
+  }
+
+  function readFileAsDataUrl(file) {
+    return new Promise(function (resolve, reject) {
+      var reader;
+      try {
+        reader = new FileReader();
+      } catch (e) {
+        reject(new Error('read'));
+        return;
+      }
+      reader.onload = function () { resolve(String(reader.result || '')); };
+      reader.onerror = function () { reject(new Error('read')); };
+      reader.onabort = function () { reject(new Error('read')); };
+      try {
+        reader.readAsDataURL(file);
+      } catch (e) {
+        reject(new Error('read'));
+      }
+    });
+  }
+
+  function readFileAsText(file) {
+    return new Promise(function (resolve, reject) {
+      var reader;
+      try {
+        reader = new FileReader();
+      } catch (e) {
+        reject(new Error('read'));
+        return;
+      }
+      reader.onload = function () { resolve(String(reader.result || '')); };
+      reader.onerror = function () { reject(new Error('read')); };
+      reader.onabort = function () { reject(new Error('read')); };
+      try {
+        reader.readAsText(file, 'utf-8');
+      } catch (e) {
+        reject(new Error('read'));
+      }
+    });
+  }
+
+  function loadImageElement(src) {
+    return new Promise(function (resolve, reject) {
+      var img = new Image();
+      img.onload = function () { resolve(img); };
+      img.onerror = function () { reject(new Error('image')); };
+      try {
+        img.src = src;
+      } catch (e) {
+        reject(new Error('image'));
+      }
+    });
+  }
+
+  function attachmentErrorText(name, err) {
+    var code = err && err.message ? err.message : '';
+    if (code === 'too-long') return 'Текстовий файл «' + name + '» задовгий: максимум 100 000 символів.';
+    if (code === 'empty') return 'Файл «' + name + '» порожній.';
+    if (code === 'binary') return 'Файл «' + name + '» схожий на двійковий, а не текстовий.';
+    if (code === 'too-big') return 'PDF «' + name + '» завеликий: максимум 1 МБ.';
+    if (code === 'image') return 'Не вдалося обробити зображення «' + name + '». Можливо, файл пошкоджено або формат не підтримується.';
+    if (code === 'pdf') return 'Не вдалося прочитати PDF «' + name + '». Можливо, файл пошкоджено.';
+    return 'Не вдалося прочитати файл «' + name + '». Спробуйте ще раз.';
+  }
+
+  /* Зображення зменшуємо до розумного розміру, щоб історія вміщувалася у пам’ять пристрою. */
+  async function buildImageAttachment(file, id, epoch) {
+    var name = cleanFileName(file.name || 'image');
+    var size = Number(file.size) || 0;
+    var dataUrl = await readFileAsDataUrl(file);
+    if (epoch !== state.attachEpoch) return null;
+
+    var comma = dataUrl.indexOf(',');
+    if (comma < 0) throw new Error('image');
+    var payload = dataUrl.slice(comma + 1);
+    if (!payload) throw new Error('image');
+
+    var ext = fileExtension(name);
+    var mime = String(file.type || '').toLowerCase();
+    if (mime !== 'image/png' && mime !== 'image/jpeg' && mime !== 'image/webp') {
+      mime = IMAGE_EXTENSIONS[ext] || '';
+    }
+    if (!mime) throw new Error('image');
+    var sourceUrl = 'data:' + mime + ';base64,' + payload;
+
+    /* Декодуємо завжди, щоб відсіяти пошкоджені файли. */
+    var img = await loadImageElement(sourceUrl);
+    if (epoch !== state.attachEpoch) return null;
+    var srcW = Number(img.naturalWidth || img.width) || 0;
+    var srcH = Number(img.naturalHeight || img.height) || 0;
+    if (!srcW || !srcH) throw new Error('image');
+
+    /* Невеликі зображення залишаємо як є, щоб не втрачати якість і прозорість. */
+    if (sourceUrl.length <= IMAGE_TARGET_CHARS) {
+      return { id: id, kind: 'image', name: name, mime: mime, size: size, dataUrl: sourceUrl };
+    }
+
+    var canvas = document.createElement('canvas');
+    var ctx = canvas.getContext('2d');
+    if (!ctx) throw new Error('image');
+
+    var mimes = ['image/webp', 'image/jpeg'];
+    var qualities = [0.86, 0.74, 0.62, 0.5, 0.4, 0.3];
+    var shrinks = [1, 0.72, 0.52];
+    var baseScale = Math.min(1, IMAGE_MAX_SIDE / Math.max(srcW, srcH));
+    var best = '';
+    var bestMime = '';
+
+    for (var pass = 0; pass < shrinks.length && !best; pass++) {
+      var scale = baseScale * shrinks[pass];
+      var tw = Math.max(1, Math.round(srcW * scale));
+      var th = Math.max(1, Math.round(srcH * scale));
+      canvas.width = tw;
+      canvas.height = th;
+      for (var m = 0; m < mimes.length && !best; m++) {
+        var outMime = mimes[m];
+        ctx.clearRect(0, 0, tw, th);
+        if (outMime === 'image/jpeg') {
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, tw, th);
+        }
+        ctx.drawImage(img, 0, 0, tw, th);
+        for (var q = 0; q < qualities.length; q++) {
+          var out = '';
+          try { out = canvas.toDataURL(outMime, qualities[q]); } catch (e) { out = ''; }
+          if (!out || out.indexOf('data:' + outMime) !== 0) break;
+          if (out.length <= IMAGE_TARGET_CHARS) {
+            best = out;
+            bestMime = outMime;
+            break;
+          }
+        }
+      }
+      if (epoch !== state.attachEpoch) return null;
+    }
+
+    if (!best) throw new Error('image');
+    return { id: id, kind: 'image', name: name, mime: bestMime, size: size, dataUrl: best };
+  }
+
+  function buildPdfAttachment(file, id, epoch) {
+    return readFileAsDataUrl(file).then(function (dataUrl) {
+      if (epoch !== state.attachEpoch) return null;
+      var comma = dataUrl.indexOf(',');
+      if (comma < 0) throw new Error('pdf');
+      var payload = dataUrl.slice(comma + 1);
+      if (!payload) throw new Error('pdf');
+      var out = 'data:application/pdf;base64,' + payload;
+      if (out.length > MAX_STORED_DATAURL) throw new Error('too-big');
+      return {
+        id: id,
+        kind: 'pdf',
+        name: cleanFileName(file.name || 'document.pdf'),
+        mime: 'application/pdf',
+        size: Number(file.size) || 0,
+        dataUrl: out
+      };
+    });
+  }
+
+  function buildTextAttachment(file, id, epoch) {
+    return readFileAsText(file).then(function (text) {
+      if (epoch !== state.attachEpoch) return null;
+      if (text.charCodeAt(0) === 0xFEFF) text = text.slice(1);
+      text = text.replace(/\r\n?/g, '\n');
+      if (text.indexOf('\u0000') !== -1) throw new Error('binary');
+      if (!text.trim()) throw new Error('empty');
+      if (text.length > MAX_TEXT_CHARS) throw new Error('too-long');
+      return {
+        id: id,
+        kind: 'text',
+        name: cleanFileName(file.name || 'text.txt'),
+        mime: 'text/plain',
+        size: Number(file.size) || 0,
+        text: text
+      };
+    });
+  }
+
+  async function handleAttachFiles(files) {
+    var list = [];
+    for (var i = 0; i < files.length; i++) list.push(files[i]);
+    if (!list.length) return;
+
+    var epoch = state.attachEpoch;
+    state.attachmentsBusy += 1;
+    updateComposer();
+
+    try {
+      for (var f = 0; f < list.length; f++) {
+        if (epoch !== state.attachEpoch) break;
+        var file = list[f];
+        if (!file) continue;
+        var name = cleanFileName(file.name || 'файл');
+
+        if (state.attachments.length >= MAX_ATTACHMENTS) {
+          showToast('Можна прикріпити не більше ' + MAX_ATTACHMENTS + ' файлів до одного повідомлення.', 'info');
+          break;
+        }
+
+        var kind = attachmentKindForFile(file);
+        if (!kind) {
+          showToast('Файл «' + name + '» не підтримується. Додайте зображення PNG, JPEG чи WebP, PDF або текстовий файл.', 'error');
+          continue;
+        }
+
+        /* Groq не приймає PDF, а зображення — лише на окремих моделях; попереджаємо одразу. */
+        if (state.settings.provider === 'groq') {
+          var draftImages = countAttachmentsOfKind(state.attachments, 'image') + (kind === 'image' ? 1 : 0);
+          var blocked = groqAttachmentBlockReason(normalizeGroqModel(state.settings), kind, draftImages);
+          if (blocked) {
+            showToast(blocked, 'error');
+            continue;
+          }
+        }
+
+        var size = Number(file.size) || 0;
+        if (!size) {
+          showToast('Файл «' + name + '» порожній.', 'error');
+          continue;
+        }
+        if (kind === 'image' && size > MAX_IMAGE_BYTES) {
+          showToast('Зображення «' + name + '» завелике: максимум 15 МБ.', 'error');
+          continue;
+        }
+        if (kind === 'pdf' && size > MAX_PDF_BYTES) {
+          showToast('PDF «' + name + '» завеликий: максимум 1 МБ.', 'error');
+          continue;
+        }
+        if (kind === 'text' && size > MAX_TEXT_FILE_BYTES) {
+          showToast('Текстовий файл «' + name + '» завеликий: максимум 400 КБ.', 'error');
+          continue;
+        }
+
+        var id = uid();
+        var att = null;
+        try {
+          if (kind === 'image') att = await buildImageAttachment(file, id, epoch);
+          else if (kind === 'pdf') att = await buildPdfAttachment(file, id, epoch);
+          else att = await buildTextAttachment(file, id, epoch);
+        } catch (err) {
+          if (epoch !== state.attachEpoch) break;
+          showToast(attachmentErrorText(name, err), 'error');
+          continue;
+        }
+        if (epoch !== state.attachEpoch) break;
+        if (!att) continue;
+
+        if (state.attachments.length >= MAX_ATTACHMENTS) {
+          showToast('Можна прикріпити не більше ' + MAX_ATTACHMENTS + ' файлів до одного повідомлення.', 'info');
+          break;
+        }
+        var clean = sanitizeAttachment(att);
+        if (!clean) {
+          showToast('Не вдалося підготувати файл «' + name + '» до надсилання. Спробуйте інший файл.', 'error');
+          continue;
+        }
+        var committed = usedAttachmentChars() + sumAttachmentChars(state.attachments);
+        if (committed + attachmentPayloadChars(clean) > ATTACHMENT_STORE_LIMIT) {
+          showToast('Бракує місця для вкладень у пам’яті пристрою. Очистьте розмову або приберіть частину файлів.', 'error');
+          break;
+        }
+
+        state.attachments.push(clean);
+        renderAttachTray();
+        updateComposer();
+        announce('Файл «' + clean.name + '» прикріплено.');
+      }
+    } finally {
+      state.attachmentsBusy = Math.max(0, state.attachmentsBusy - 1);
+      updateComposer();
+    }
+  }
+
+  function onAttachListClick(e) {
+    var button = e.target && e.target.closest ? e.target.closest('[data-attach-remove]') : null;
+    if (!button || !els.attachList.contains(button)) return;
+    var id = button.getAttribute('data-attach-remove');
+    var hadFocus = document.activeElement === button;
+    var removedName = '';
+    var next = [];
+    for (var i = 0; i < state.attachments.length; i++) {
+      if (state.attachments[i].id === id) removedName = state.attachments[i].name;
+      else next.push(state.attachments[i]);
+    }
+    state.attachments = next;
+    renderAttachTray();
+    updateComposer();
+    autoGrow();
+    if (hadFocus) focusElement(els.attachBtn);
+    announce(removedName ? 'Файл «' + removedName + '» прибрано.' : 'Файл прибрано.');
+  }
+
+  /* Звужує список типів у системному виборі файлів відповідно до можливостей активного сервісу. */
+  function updateFileInputAccept() {
+    var input = els.fileInput;
+    if (!input) return;
+    var all = input.getAttribute('data-accept-all');
+    if (all === null) {
+      all = input.getAttribute('accept') || '';
+      input.setAttribute('data-accept-all', all);
+    }
+    var settings = state.settings;
+    if (!settings || settings.provider !== 'groq') {
+      input.setAttribute('accept', all);
+      return;
+    }
+    var allowImages = groqModelSupportsImages(normalizeGroqModel(settings));
+    var tokens = all.split(',');
+    var kept = [];
+    for (var i = 0; i < tokens.length; i++) {
+      var token = tokens[i].trim();
+      if (!token) continue;
+      var lower = token.toLowerCase();
+      if (lower === 'application/pdf') continue;
+      if (!allowImages && lower.indexOf('image/') === 0) continue;
+      kept.push(token);
+    }
+    input.setAttribute('accept', kept.join(','));
+  }
+
+  /* ============================================================
+     Обробники подій
+     ============================================================ */
+
+  function onComposerKeyDown(e) {
+    if (e.key !== 'Enter' && e.keyCode !== 13) return;
+    if (e.isComposing || state.composing || e.keyCode === 229) return;
+    if (e.shiftKey) return;
+    e.preventDefault();
+    if (!state.pending) sendMessage();
+  }
+
+  function setupViewport() {
+    function apply() {
+      var vv = window.visualViewport;
+      var height = vv && typeof vv.height === 'number' && vv.height > 0 ? vv.height : window.innerHeight;
+      var top = vv && typeof vv.offsetTop === 'number' ? vv.offsetTop : 0;
+      els.app.style.height = Math.max(1, Math.round(height)) + 'px';
+      els.app.style.top = Math.max(0, Math.round(top)) + 'px';
+      updateScrollButton();
+    }
+
+    window.addEventListener('resize', apply);
+    window.addEventListener('orientationchange', function () {
+      window.setTimeout(apply, 80);
+    });
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener('resize', apply);
+      window.visualViewport.addEventListener('scroll', apply);
+    }
+    apply();
+  }
+
+  function bindEvents() {
+    els.openSettingsBtn.addEventListener('click', function () {
+      openSettings({ restoreTarget: els.openSettingsBtn });
+    });
+    els.setupCta.addEventListener('click', function () {
+      openSettings({ restoreTarget: els.setupCta });
+    });
+    els.clearChatBtn.addEventListener('click', function () {
+      openClearModal(els.clearChatBtn);
+    });
+
+    els.composerForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      sendMessage();
+    });
+    els.sendBtn.addEventListener('click', function () {
+      sendMessage();
+    });
+    els.messageInput.addEventListener('input', function () {
+      autoGrow();
+      updateComposer();
+    });
+    els.messageInput.addEventListener('keydown', onComposerKeyDown);
+    els.messageInput.addEventListener('compositionstart', function () { state.composing = true; });
+    els.messageInput.addEventListener('compositionend', function () { state.composing = false; });
+
+    els.attachBtn.addEventListener('click', function () {
+      if (state.attachmentsBusy > 0) return;
+      els.fileInput.click();
+    });
+    els.fileInput.addEventListener('change', function () {
+      var picked = [];
+      var files = els.fileInput.files;
+      if (files) {
+        for (var i = 0; i < files.length; i++) picked.push(files[i]);
+      }
+      try { els.fileInput.value = ''; } catch (e) {}
+      if (!picked.length) return;
+      handleAttachFiles(picked).catch(function () {
+        showToast('Не вдалося додати файл. Спробуйте ще раз.', 'error');
+      });
+    });
+    els.attachList.addEventListener('click', onAttachListClick);
+
+    els.chat.addEventListener('scroll', updateScrollButton, { passive: true });
+    els.scrollBottomBtn.addEventListener('click', function () {
+      scrollToBottom(true);
+    });
+
+    els.errorSlot.addEventListener('click', onErrorAction);
+    els.messageList.addEventListener('click', onMessageAction);
+
+    els.settingsBackdrop.addEventListener('click', function () { cancelSettings(); });
+    els.settingsCloseBtn.addEventListener('click', function () { cancelSettings(); });
+    els.settingsCancelBtn.addEventListener('click', function () { cancelSettings(); });
+    els.settingsForm.addEventListener('submit', handleSettingsSubmit);
+    els.settingsForm.addEventListener('change', onSettingsFormChange);
+    els.toggleKeyBtn.addEventListener('click', toggleKeyVisibility);
+    els.fontMinusBtn.addEventListener('click', function () { changeFontDraft(-1); });
+    els.fontPlusBtn.addEventListener('click', function () { changeFontDraft(1); });
+
+    els.settingsKey.addEventListener('input', function () { setFieldError('key', ''); });
+    els.settingsModel.addEventListener('input', function () { setFieldError('model', ''); });
+    els.settingsBaseUrl.addEventListener('input', function () { setFieldError('base', ''); });
+
+    els.clearBackdrop.addEventListener('click', function () { closeClearModal(); });
+    els.clearCancelBtn.addEventListener('click', function () { closeClearModal(); });
+    els.clearConfirmBtn.addEventListener('click', confirmClearChat);
+
+    document.addEventListener('keydown', onDocumentKeyDown);
+
+    window.addEventListener('pagehide', function () {
+      if (window.speechSynthesis) {
+        try { window.speechSynthesis.cancel(); } catch (e) {}
+      }
+    });
+  }
+
+  /* ============================================================
+     Запуск застосунку
+     ============================================================ */
+
+  function init() {
+    cacheElements();
+
+    state.settings = normalizeSettings(readStorage(STORAGE_KEYS.settings));
+    state.messages = normalizeMessages(readStorage(STORAGE_KEYS.messages));
+
+    if (state.messages.length && state.messages[state.messages.length - 1].role === 'user') {
+      state.error = clone(INCOMPLETE_REPLY_ERROR);
+    } else {
+      state.error = null;
+    }
+
+    els.settingsLayer.inert = true;
+    els.settingsLayer.setAttribute('inert', '');
+    els.settingsLayer.setAttribute('aria-hidden', 'true');
+    els.clearLayer.inert = true;
+    els.clearLayer.setAttribute('inert', '');
+    els.clearLayer.setAttribute('aria-hidden', 'true');
+    setBackgroundInert(false);
+
+    applyFontSize(state.settings.fontSize);
+    setupViewport();
+    bindEvents();
+    renderAll();
+
+    if (state.messages.length) scrollToBottom(false);
+    else updateScrollButton();
+
+    if (state.storageReadFailed) {
+      window.setTimeout(function () {
+        showToast('Не вдалося прочитати збережені дані. Перевірте налаштування браузера.', 'error');
+      }, 300);
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+</script>
+</body>
+</html>
